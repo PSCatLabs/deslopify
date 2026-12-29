@@ -37,7 +37,7 @@ Pillow. Set `DESLOP_PSCAT` to use a pscat that is not on your `PATH`.
 1. **Facts.** Every name, price and hour goes in `content.json`. Nothing is guessed.
 2. **Idea.** One picture only this shop could use.
 3. **Program.** `poster.ps`, type and flat drawing.
-4. **Gates.** `check.py` fails wrong or missing facts, invented words, small or faint type,
+4. **Gates.** `check.py` fails wrong, missing or swapped facts, invented words, small or faint type,
    text near the trim, and swapped fonts.
 5. **Critics.** Reviewers who know nothing about the project judge it blind, next to the original.
 6. **Owner.** A before-and-after, the PDF, and a list of questions.
@@ -49,8 +49,8 @@ The PDF is RGB with 1/8 inch bleed and no crop marks: the print shop converts an
 | Path | What |
 |---|---|
 | `plugin/skills/deslopify/` | The skill, its PostScript library and scripts |
-| `examples/` | Four invented businesses: the slop, the facts, the program, the poster, and each review round |
-| `tests/test_gates.py` | Breaks the posters eleven ways and checks that the gates notice |
+| `examples/` | Four invented businesses: the slop, the facts, the program, the poster, and each review round. `coffee-cold/` is a second answer to the coffee brief, by an agent that had only the skill |
+| `tests/test_gates.py` | Breaks the posters fifteen ways and checks that the gates notice |
 | `site/` | The documentation, and the PostScript source of its films and diagram (`site/build.sh`) |
 
 The businesses, addresses and phone numbers are fictional. The originals were made with an

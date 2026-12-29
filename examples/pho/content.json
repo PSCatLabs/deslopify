@@ -25,63 +25,57 @@
   },
   {
    "id": "d1",
-   "text": "Phở Tái",
-   "status": "ok"
-  },
-  {
-   "id": "p1",
-   "text": "$14",
-   "status": "ok"
+   "text": "Phở Tái $14",
+   "status": "ok",
+   "set_as": [
+    "Phở Tái",
+    "$14"
+   ]
   },
   {
    "id": "d2",
-   "text": "Phở Chín",
-   "status": "ok"
-  },
-  {
-   "id": "p2",
-   "text": "$14",
-   "status": "ok"
+   "text": "Phở Chín $14",
+   "status": "ok",
+   "set_as": [
+    "Phở Chín",
+    "$14"
+   ]
   },
   {
    "id": "d3",
-   "text": "Phở Gà",
-   "status": "ok"
-  },
-  {
-   "id": "p3",
-   "text": "$13",
-   "status": "ok"
+   "text": "Phở Gà $13",
+   "status": "ok",
+   "set_as": [
+    "Phở Gà",
+    "$13"
+   ]
   },
   {
    "id": "d4",
-   "text": "Bún Chả",
-   "status": "ok"
-  },
-  {
-   "id": "p4",
-   "text": "$15",
-   "status": "ok"
+   "text": "Bún Chả $15",
+   "status": "ok",
+   "set_as": [
+    "Bún Chả",
+    "$15"
+   ]
   },
   {
    "id": "d5",
-   "text": "Bánh Mì",
-   "status": "ok"
-  },
-  {
-   "id": "p5",
-   "text": "$9",
-   "status": "ok"
+   "text": "Bánh Mì $9",
+   "status": "ok",
+   "set_as": [
+    "Bánh Mì",
+    "$9"
+   ]
   },
   {
    "id": "d6",
-   "text": "Cà Phê Sữa Đá",
-   "status": "ok"
-  },
-  {
-   "id": "p6",
-   "text": "$5",
-   "status": "ok"
+   "text": "Cà Phê Sữa Đá $5",
+   "status": "ok",
+   "set_as": [
+    "Cà Phê Sữa Đá",
+    "$5"
+   ]
   },
   {
    "id": "addr",

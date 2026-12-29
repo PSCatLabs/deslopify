@@ -18,43 +18,39 @@
   },
   {
    "id": "s1",
-   "text": "Haircut",
-   "status": "ok"
-  },
-  {
-   "id": "p1",
-   "text": "$30",
-   "status": "ok"
+   "text": "Haircut $30",
+   "status": "ok",
+   "set_as": [
+    "Haircut",
+    "$30"
+   ]
   },
   {
    "id": "s2",
-   "text": "Beard Trim",
-   "status": "ok"
-  },
-  {
-   "id": "p2",
-   "text": "$18",
-   "status": "ok"
+   "text": "Beard Trim $18",
+   "status": "ok",
+   "set_as": [
+    "Beard Trim",
+    "$18"
+   ]
   },
   {
    "id": "s3",
-   "text": "Hot Towel Shave",
-   "status": "ok"
-  },
-  {
-   "id": "p3",
-   "text": "$35",
-   "status": "ok"
+   "text": "Hot Towel Shave $35",
+   "status": "ok",
+   "set_as": [
+    "Hot Towel Shave",
+    "$35"
+   ]
   },
   {
    "id": "s4",
-   "text": "Kids Cut",
-   "status": "ok"
-  },
-  {
-   "id": "p4",
-   "text": "$20",
-   "status": "ok"
+   "text": "Kids Cut $20",
+   "status": "ok",
+   "set_as": [
+    "Kids Cut",
+    "$20"
+   ]
   },
   {
    "id": "walk",

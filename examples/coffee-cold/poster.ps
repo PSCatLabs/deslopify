@@ -1,0 +1,84 @@
+%!PS-Adobe-3.0
+%%Title: Corner Lantern Coffee, fall menu
+%%DeslopTrim: 792 1224
+(lib/deslop/poster.ps) run
+% IDEA: the poster is the corner of the building, the lantern hangs on it, and the menu
+%       goes round it: what you order on the lit wall, what it costs on the wall in shade.
+792 1224 poster
+/Demi /Bookman-Demi face  /Light /Bookman-Light face
+/lit   { 0.98 0.80 0.30 } def            % the wall the lantern lights
+/shade { 0.06 0.24 0.22 } def            % the door's green, in shadow
+/flame { 0.86 0.25 0.10 } def            % only where a candle is lit: the shop, and the free drink
+/cream { 1.00 0.96 0.86 } def
+
+/E 448 def                               % the corner of the building
+/M 56 def                                % outer margin
+/G 26 def                                % text keeps this far from the corner
+/HZ 250 def                              % eye level: lines above fall away, lines below rise
+/SX 0.76 def                             % the right wall turns away from us, so it is narrower
+/RW PW M sub E sub SX div def            % right wall's measure, in its own units
+
+% y wallL / y wallR -   move onto a wall; (0,0) is on the corner at height y
+/wallL { gsave /wy exch def [ 1 wy HZ sub 2700 div 0 1 E wy ] concat } def
+/wallR { gsave /wy exch def [ SX wy HZ sub 2100 div neg 0 1 E wy ] concat } def
+
+lit ground
+shade ink E DSBleed neg PW E sub DSBleed add PH DSBleed 2 mul add rectfill
+
+% ---- the pavement, below eye level, so its edge runs up and away from the corner ---------
+cream ink newpath E 46 moveto
+  M neg dup E sub 46 HZ sub 2700 div mul 46 add lineto  M neg -20 lineto  PW M add -20 lineto
+  PW M add dup E sub 46 HZ sub 2100 div neg mul 46 add lineto closepath fill
+
+% ---- the lantern: each half takes the other wall's colour ------------------------------
+/box { newpath moveto lineto lineto lineto closepath fill } def
+/lantern {                               % the frame, centred on x = 0, standing on y = 0
+  newpath 0 250 24 0 360 arc closepath 0 250 13 360 0 arcn closepath eofill
+  -22 208 44 22 rectfill
+  90 158 34 212 -34 212 -90 158 box                        % cap
+  -100 146 200 14 rectfill
+  58 0 85 150 -85 150 -58 0 box                            % body
+  -70 -14 140 16 rectfill } def
+/glass { 48 10 70 138 -70 138 -48 10 box } def
+/candle {                                % wax, then a flame that leans
+  shade ink -11 10 22 46 rectfill
+  flame ink newpath 5 126 moveto 6 108 21 92 21 76 curveto 21 62 12 54 0 54 curveto
+    -12 54 -21 62 -21 76 curveto -21 95 0 104 5 126 curveto closepath fill } def
+gsave E 950 translate 0.88 dup scale
+  gsave -200 -100 200 600 rectclip shade ink lantern -5 268 10 200 rectfill grestore
+  gsave 0 -100 200 600 rectclip lit ink lantern -5 268 10 200 rectfill grestore
+  cream ink glass candle
+grestore
+
+% ---- the name, round the corner ----------------------------------------------------------
+866 wallL shade ink /Demi 60 setface (Corner) G neg 0 sayr grestore
+866 wallR lit ink /Demi 60 setface (Lantern) G 0 say
+          /Light 60 setface (Coffee) G -58 say grestore
+
+% ---- fall | menu, one size, as wide as the longer word allows ------------------------------
+/DSTrackEm 0.012 def  /Z (Menu) /Demi RW G sub fitsize def  /Track Z DSTrackEm mul def   % else the a touches the l
+640 wallL shade ink /Demi Z setface (Fall) G neg 0 sayr grestore
+640 wallR lit ink /Demi Z setface (Menu) G 0 say grestore
+/Track 0 def
+
+% ---- the list: item on one wall, price on the other -----------------------------------------
+/item { % (item) (price) y
+  /y exch def /p exch def /i exch def
+  y wallL shade ink /Demi 35 setface i G neg 0 sayr grestore
+  y wallR lit ink /Demi 35 setface p G 0 say grestore } def
+(Maple Oat Latte) ($6.00) 548 item
+(Pumpkin Cold Brew) ($5.50) 490 item
+(Apple Cider) ($4.50) 432 item
+(Cardamom Bun) ($4.00) 374 item
+
+% ---- nine lanterns out, and round the corner the tenth is lit ---------------------------------
+/small { gsave translate 0.17 dup scale lantern grestore } def
+250 wallL shade ink 0 1 8 { 40.5 mul G add 17 add neg 0 small } for grestore
+250 wallR G 39 add 0 translate 0.30 SX div 0.30 scale lit ink lantern cream ink glass candle grestore
+208 wallL shade ink /Demi 30 setface (Buy 9 drinks) G neg 0 sayr grestore
+208 wallR lit ink /Demi 30 setface (get the 10th free) G 0 say grestore
+
+% ---- where and when -----------------------------------------------------------------------------
+132 wallL shade ink /Light 30 setface (310 Birch Ave) G neg 0 sayr grestore
+132 wallR lit ink /Light 30 setface (Open 7am to 4pm) G 0 say (Every Day) G -36 say grestore
+showpage

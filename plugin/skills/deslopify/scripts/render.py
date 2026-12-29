@@ -57,6 +57,14 @@ def program(src, bleed, log):
     head = f"/DSBleed {bleed:g} def /DSLog {'true' if log else 'false'} def "
     return src.replace(RUN, head + "\n" + LIB.read_text(), 1)
 
+def where(msg, src):
+    """pscat counts lines in the program with the library pasted in; say the poster's own line."""
+    at = src[:src.index(RUN)].count("\n") + 1; n = LIB.read_text().count("\n") + 1
+    def own(m):
+        l = int(m[2])
+        return m[1] + (str(l) if l < at else f"{l - at} of lib/poster.ps" if l < at + n else f"{l - n} of the poster")
+    return re.sub(r"(\b[Ll]ine:? )(\d+)", own, msg)
+
 def run(prog, args, cwd):
     r = subprocess.run([pscat(), "--lint", *args, "-"], input=prog, text=True,
                        capture_output=True, cwd=cwd)
@@ -71,20 +79,27 @@ def main():
     out = Path(a.out).resolve() if a.out else p.parent
     out.mkdir(parents=True, exist_ok=True)
     stem = out / p.stem
-    r = run(program(src, 0, True), ["--page", f"{w:g}x{h:g}", "--dpi", f"{a.dpi:g}", "--png", f"{stem}.png"], p.parent)
+    print(f"using {pscat()}")
+    new = Path(f"{stem}.new.png")
+    r = run(program(src, 0, True), ["--page", f"{w:g}x{h:g}", "--dpi", f"{a.dpi:g}", "--png", str(new)], p.parent)
+    failed = r.returncode or "Error:" in r.stderr or "run-error" in r.stderr
     Path(f"{stem}.log").write_text(
-        "\n".join([l for l in r.stdout.splitlines() if l.startswith("DS-TEXT")]) + "\n--- stderr\n" + r.stderr)
-    sys.stderr.write(r.stderr)
-    if r.returncode or "Error:" in r.stderr or "run-error" in r.stderr:
-        sys.stderr.write(r.stdout); sys.exit("render failed")
+        "\n".join((["DS-FAILED"] if failed else []) + [l for l in r.stdout.splitlines() if l.startswith("DS-TEXT")]) + "\n--- stderr\n" + r.stderr)
+    sys.stderr.write(where(r.stderr, src))
+    if failed:
+        new.unlink(missing_ok=True)
+        sys.stderr.write(where("".join(l + "\n" for l in r.stdout.splitlines() if not l.startswith("DS-TEXT")), src))
+        sys.exit("render failed. Any poster.png or PDF here is from the last render that worked.")
+    new.replace(f"{stem}.png")
     b = a.bleed
     r2 = run(program(src, b, False), ["--page", f"{w+2*b:g}x{h+2*b:g}", "--pdf", f"{stem}-print.pdf"], p.parent)
     if r2.returncode:
         sys.exit("print PDF failed: " + r2.stderr)
-    Path(f"{stem}-standalone.ps").write_text(program(src, 0, False))
+    Path(f"{stem}-standalone.ps").write_text(program(src, 0, False).replace(
+        "\n", f"\n<< /PageSize [{w:g} {h:g}] >> setpagedevice\n", 1))
     print(f"{stem}.png  (proof, {w/72:g} x {h/72:g} in at {a.dpi:g} dpi)")
     print(f"{stem}-print.pdf  (vector, {b/72:.3f} in bleed on every side, RGB)")
-    print(f"{stem}-standalone.ps  (runs in any pscat)")
+    print(f"{stem}-standalone.ps  (one file, no library needed; pscat 0.8.0 or later)")
 
 if __name__ == "__main__":
     main()

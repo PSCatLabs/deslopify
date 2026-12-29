@@ -19,58 +19,42 @@
   },
   {
    "id": "i1",
-   "text": "Maple Oat Latte",
+   "text": "Maple Oat Latte $6",
    "set_as": [
     "Maple",
-    "Oat Latte"
+    "Oat Latte",
+    "$6"
    ],
-   "status": "ok"
-  },
-  {
-   "id": "p1",
-   "text": "$6",
    "status": "ok"
   },
   {
    "id": "i2",
-   "text": "Pumpkin Cold Brew",
+   "text": "Pumpkin Cold Brew $5.50",
    "set_as": [
     "Pumpkin",
-    "Cold Brew"
+    "Cold Brew",
+    "$5.50"
    ],
-   "status": "ok"
-  },
-  {
-   "id": "p2",
-   "text": "$5.50",
    "status": "ok"
   },
   {
    "id": "i3",
-   "text": "Apple Cider",
+   "text": "Apple Cider $4.50",
    "set_as": [
     "Apple",
-    "Cider"
+    "Cider",
+    "$4.50"
    ],
-   "status": "ok"
-  },
-  {
-   "id": "p3",
-   "text": "$4.50",
    "status": "ok"
   },
   {
    "id": "i4",
-   "text": "Cardamom Bun",
+   "text": "Cardamom Bun $4",
    "set_as": [
     "Cardamom",
-    "Bun"
+    "Bun",
+    "$4"
    ],
-   "status": "ok"
-  },
-  {
-   "id": "p4",
-   "text": "$4",
    "status": "ok"
   },
   {

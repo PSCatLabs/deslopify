@@ -6,7 +6,7 @@
 
 Exit 0: every gate passes. 1: a gate failed. Needs Pillow.
 These gates cannot tell you a poster is beautiful. They stop you from shipping
-a wrong price, a missing phone number, unreadable type or a swapped font.
+a wrong or swapped price, a missing phone number, unreadable type or a swapped font.
 """
 import json, re, subprocess, sys, unicodedata
 from pathlib import Path
@@ -31,17 +31,64 @@ def ratio(a, b):
     a, b = sorted((lum(a), lum(b)), reverse=True)
     return (a + .05) / (b + .05)
 
+PRICE = re.compile(r"^(?:[$€£¥₩₫]\s?\d[\d.,]*|\d[\d.,]*\s?[$€£¥₩₫¢])$")
+
+def gap(a, b):
+    """How far apart two lines of text read: down the page counts far more than across it."""
+    ax, ay, aX, aY = a; bx, by, bX, bY = b
+    return max(0, ay - bY, by - aY) + abs(ay + aY - by - bY) / 4 + max(0, ax - bX, bx - aX) / 10
+
+def pairs(spec, rows):
+    """Is each price beside its own item? Pair items and prices by position alone, then compare."""
+    fails, items = [], []
+    for f in spec["facts"]:
+        parts = [norm(p) for p in f.get("set_as", [f["text"]])]
+        price = [p for p in parts if PRICE.match(p)]
+        if price and len(price) == len(parts):
+            fails.append(f"fact {f['id']} is a price on its own: write the item and its price as one fact, split with set_as")
+        elif len(price) == 1:
+            own = [r["box"] for r in rows if norm(r["text"]) in parts and norm(r["text"]) != price[0]]
+            if own: items.append((f, price[0], own))
+    slots = [r for r in rows if norm(r["text"]) in {p for _, p, _ in items}]
+    if len(slots) < len(items): return fails          # a price is missing: reported as such
+    cost = lambda i, s: min(gap(o, slots[s]["box"]) for o in items[i][2])
+    pick, better = list(range(len(slots))), True       # pick[i]: the slot item i reads with
+    while better:
+        better = False
+        for i in range(len(items)):
+            for j in range(i + 1, len(slots)):
+                now = cost(i, pick[i]) + (cost(j, pick[j]) if j < len(items) else 0)
+                alt = cost(i, pick[j]) + (cost(j, pick[i]) if j < len(items) else 0)
+                if alt < now - 1e-6: pick[i], pick[j], better = pick[j], pick[i], True
+    for i, (f, want, _) in enumerate(items):
+        got = slots[pick[i]]["text"]
+        if norm(got) != want:
+            fails.append(f"wrong price beside {f['id']}: it reads as {got!r}, the fact is {f['text']!r}")
+    return fails
+
+def unsourced(spec, rows):
+    """Lines that are not a fact, a set_as part, or consecutive pieces of one."""
+    ok = {norm(p) for f in spec["facts"] for p in [f["text"], *f.get("set_as", [])]}
+    t, seen = [norm(r["text"]) for r in rows], set()
+    for i in range(len(t)):
+        for j in range(i + 1, min(len(t), i + 8) + 1):
+            if " ".join(t[i:j]) in ok: seen.update(range(i, j))
+    return [r["text"] for i, r in enumerate(rows) if i not in seen]
+
 def read_log(ps):
     log = ps.with_suffix(".log")
     if not log.exists() or log.stat().st_mtime < ps.stat().st_mtime:
         sys.exit(f"{log} is missing or older than the poster: run render.py first")
     body, _, err = log.read_text().partition("--- stderr\n")
+    if "DS-FAILED" in body: sys.exit("FAIL: the last render failed, so there is nothing to check. Fix the program and run render.py")
     rows = []
     for l in body.splitlines():
+        if not l.startswith("DS-TEXT"): continue
         head, _, text = l.partition("|")
         f = head.split()
         rows.append(dict(box=[float(v) for v in f[1:5]], size=float(f[5]),
                          rgb=[float(v) for v in f[6:9]], face=f[9], text=text))
+    if not rows: sys.exit("FAIL: no text on the poster was set with the library's helpers")
     return rows, err
 
 def bases(src):
@@ -70,7 +117,6 @@ def one(content, ps):
     spec = json.loads(Path(content).read_text())
     fails, warns = [], []
     # 1. every fact is on the poster, and nothing is on it that is not a fact
-    allowed = [norm(f["text"]) for f in spec["facts"]]
     drawn = [norm(r["text"]) for r in rows]
     joined = " ".join(drawn)
     for f in spec["facts"]:
@@ -83,10 +129,10 @@ def one(content, ps):
             fails.append(f"fact {f['id']} is not on the poster: {f['text']!r}")
         if f.get("status") == "confirm":
             warns.append(f"ask the owner about {f['id']}: {f['text']!r} ({f.get('note', 'unconfirmed')})")
-    for r in rows:
-        t = norm(r["text"])
-        if not any(t in a for a in allowed):
-            fails.append(f"text with no source in content.json (invented?): {r['text']!r}")
+    for t in unsourced(spec, rows):
+        fails.append(f"text with no source in content.json (invented?): {t!r}")
+    fails += pairs(spec, rows)
+    bleeds = {norm(p) for f in spec["facts"] if f.get("bleeds") for p in f.get("set_as", [f["text"]])}
     # 2. type
     scale = min(W / 792, H / 1224) if W < H else min(W / 1224, H / 792)
     for r in rows:
@@ -94,6 +140,7 @@ def one(content, ps):
             fails.append(f"too small to read: {r['size']:.1f} pt (floor {MIN_PT * scale:.0f}): {r['text']!r}")
         x0, y0, x1, y1 = r["box"]
         s = SAFE * scale
+        if norm(r["text"]) in bleeds: continue        # runs off the page on purpose
         if x0 < s or x1 > W - s or y0 < s or y1 > H - s:
             fails.append(f"text outside the safe area: {r['text']!r}")
         for bg in backdrop(im, r["box"], r["rgb"], H):

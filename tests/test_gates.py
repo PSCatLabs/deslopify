@@ -26,6 +26,10 @@ def run(poster, edit=None, spec=None):
 
 CASES = [  # name, poster, edits, words the failure must contain
     ("wrong price", "barber", [("($30)", "($39)")], "not on the poster"),
+    ("swapped prices, list", "barber", [("($30)", "($TMP)"), ("($18)", "($30)"), ("($TMP)", "($18)")], "wrong price beside"),
+    ("swapped prices, two columns", "pho", [("($15)", "($TMP)"), ("($14)", "($15)"), ("($TMP)", "($14)")], "wrong price beside"),
+    ("swapped prices, panes", "coffee", [("($6)", "($TMP)"), ("($4.50)", "($6)"), ("($TMP)", "($4.50)")], "wrong price beside"),
+    ("a stray word from a fact", "coffee", [("showpage", "/Demi 40 setface (free) 396 600 sayc showpage")], "invented"),
     ("invented text", "coffee", [("showpage", "/Light 23 setface (Est. 1987) 396 100 sayc showpage")], "invented"),
     ("missing phone", "taqueria", [("(\\(555\\) 014-2290) M 64 sayi", "")], "not on the poster"),
     ("small type", "pho", [("/Rom 31 setface", "/Rom 11 setface")], "too small"),
@@ -34,7 +38,7 @@ CASES = [  # name, poster, edits, words the failure must contain
     ("bare show", "pho", [("showpage", "100 100 moveto (hi) show showpage")], "bare show"),
     ("too many faces", "barber", [("/Cent 27 setface", "/X /Courier-Bold face /X 27 setface")], "faces"),
     ("misspelled font", "coffee", [("/Bookman-Demi face", "/Bookman-Bold face")], "no font called"),
-    ("a program error", "coffee", [("showpage", "nonsense showpage")], "render failed"),
+    ("a program error", "coffee", [("showpage", "nonsense showpage")], "of the poster"),
     ("dropped accent", "pho", [("(Phở Gà)", "(Pho Ga)")], "not on the poster"),
 ]
 

@@ -18,7 +18,9 @@ or it is the owner's own photograph.
 
 ## You need
 
-- `pscat` 0.8.0 or later. `render.py` tests every copy it finds and names a bad one.
+- `pscat` 0.8.0 or later, from https://github.com/PSCatLabs/pscat/releases (ask before
+  installing it). `render.py` tests every copy it finds, says which one it used, and names
+  one that is too old. `DESLOP_PSCAT=/path/to/pscat` chooses one.
 - Python 3 with Pillow.
 - `DS` below is this skill's directory (the one holding this file).
 
@@ -36,12 +38,16 @@ Look at the image at full size. Make a job folder with `slop.png` in it and writ
     { "id": "name",  "text": "Taqueria La Paloma", "status": "ok" },
     { "id": "offer", "text": "$2.50 street tacos all day",
       "set_as": ["$2.50", "street tacos all day"], "status": "ok" },
+    { "id": "guac",  "text": "Guacamole $6", "set_as": ["Guacamole", "$6"], "status": "ok" },
     { "id": "phone", "text": "(555) 014-2290", "status": "confirm", "note": "last digit is smeared" } ],
   "dropped": ["photoreal tacos", "lantern, tile wall, serape", "pin, clock and phone icons"] }
 ```
 
-- One fact per name, item, price, time, address, phone, offer. `set_as` says how a
-  fact is broken over several lines or sizes; it may split a fact, never reword it.
+- One fact per name, menu line, time, address, phone, offer. **An item and its price are one
+  fact**, split with `set_as`: that is how the check knows which price belongs beside which
+  item. `set_as` may split a fact, never reword it. Capitals do not matter.
+- You may leave out filler ("is here!", a second exclamation mark). List it in `dropped`.
+  Never leave out a condition: "with purchase" and "Tuesdays only" are facts.
 - **Never guess.** Smeared, misspelled or contradictory text gets `"confirm"` and a
   note. So does anything the image model may have made up: dish descriptions, "est."
   dates, awards, slogans, accents the owner did not type. An invented ingredient on
@@ -49,7 +55,8 @@ Look at the image at full size. Make a job folder with `slop.png` in it and writ
 - `message` is the one thing the poster is for. If you want two, choose.
 - Ask the user what only the owner knows, if they are there to ask: real photos, a
   logo, brand colours, the size and where it hangs. Otherwise take 11 x 17 in
-  (792 x 1224) and say so.
+  (792 x 1224) and say so. If the original is square or landscape, it was probably made for
+  a screen or a particular frame: ask, or keep its proportions.
 
 Then name what is wrong with the original, using
 [references/slop-tells.md](references/slop-tells.md). Those are the things you may not do.
@@ -57,14 +64,15 @@ Then name what is wrong with the original, using
 ### 2. Find the idea (do not open an editor yet)
 
 Read [references/art-direction.md](references/art-direction.md). Write three
-one-sentence ideas and pick one. The test for an idea:
+one-sentence ideas in `job/ideas.md`, with why two of them lost, and pick one. The test for an idea:
 
 > **Cover the name. Could the shop next door use this poster?** If yes, it is a
 > template. Go again.
 
 The best ideas make the content into the picture: four fillings are four layers of
 one taco; a lantern's four panes are the four lines of the menu; "& Sons" is one
-tall barber pole and two short ones. Look first in the name, the number of things on
+tall barber pole and two short ones. Those are spent: if this job is a taqueria, a lantern
+or a barber, find another. Look first in the name, the number of things on
 the list, the one claim nobody else can make, and the shape of the product.
 
 If you are doing several jobs, choose a different ground colour, typeface and
@@ -73,14 +81,18 @@ same poster. A tasteful template repeated is the same fault.
 
 ### 3. Write the program
 
-`poster.ps`, starting from [references/starter.ps](references/starter.ps). It loads
-`lib/poster.ps`, whose header documents every helper (`say`, `sayr`, `sayc`,
+`poster.ps`, starting from [references/starter.ps](references/starter.ps). Its line
+`(lib/deslop/poster.ps) run` is a marker, not a path: `render.py` puts this skill's
+`lib/poster.ps` there, whose header documents every helper (`say`, `sayr`, `sayc`,
 `sayi`, `fitsay`, `wrapsay`, `arcsay`, `face`, `ground`, `ink`, ...). Rules:
 
 - State the idea in a comment at the top. If a mark on the page does not serve it, cut the mark.
 - Set all text with the helpers. A bare `show` is invisible to the checks, so it fails them.
 - Type is UTF-8 through `/New /Base face`: write Phở, 4–7pm and ’ as they are.
 - Use the standard 35 fonts, two families at most. Others need a font pack, so ask first.
+- The helpers work under `rotate`, `scale` and `concat`, so type can slant or climb.
+- The built-in bolds are loose or tight at headline size. Look, then track: `/DSTrackEm` (in
+  ems) is what `fitsay` and `fitsize` use, `/Track` (in points) is what `say` uses.
 - Colours that run to the edge must run `DSBleed` past it. `ground` does.
 
 ```sh
@@ -96,8 +108,18 @@ python3 DS/scripts/check.py job/content.json job/poster.ps
 python3 DS/scripts/check.py --set a/poster.ps b/poster.ps c/poster.ps   # when there are several
 ```
 
-Every fact present and nothing else; type size, contrast (measured on the rendered
-pixels), safe area, number of faces, real fonts, clean lint. A failure is fixed, never
+Every fact present and nothing else, each price beside its own item, and:
+
+| Gate | Limit on an 11 x 17 (sizes scale with the page) |
+|---|---|
+| Type | 18 pt or larger |
+| Contrast, measured on the rendered pixels | 4.5:1, or 3:1 from 24 pt |
+| Distance from the trim | 27 pt, unless the fact has `"bleeds": true` |
+| Faces | 3, from 2 families, all real fonts |
+| Program | runs, lints clean, no bare `show` |
+
+It pairs prices with items by position, so still read every price against the original
+yourself. A failure is fixed, never
 argued with. Passing means the poster is *correct*. It says nothing about good.
 
 ### 5. The critics (someone else decides)

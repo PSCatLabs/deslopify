@@ -1,0 +1,13 @@
+{ "business": "Corner Lantern Coffee", "kind": "coffee shop", "trim": [792, 1224],
+  "message": "The fall menu: three drinks and a bun, with prices",
+  "facts": [
+    { "id": "name", "text": "Corner Lantern Coffee", "set_as": ["Corner", "Lantern", "Coffee"], "status": "ok" },
+    { "id": "headline", "text": "Fall Menu", "set_as": ["Fall", "Menu"], "status": "ok" },
+    { "id": "latte", "text": "Maple Oat Latte $6.00", "set_as": ["Maple Oat Latte", "$6.00"], "status": "ok" },
+    { "id": "brew", "text": "Pumpkin Cold Brew $5.50", "set_as": ["Pumpkin Cold Brew", "$5.50"], "status": "ok" },
+    { "id": "cider", "text": "Apple Cider $4.50", "set_as": ["Apple Cider", "$4.50"], "status": "ok" },
+    { "id": "bun", "text": "Cardamom Bun $4.00", "set_as": ["Cardamom Bun", "$4.00"], "status": "ok" },
+    { "id": "loyalty", "text": "Buy 9 drinks get the 10th free", "set_as": ["Buy 9 drinks", "get the 10th free"], "status": "ok" },
+    { "id": "address", "text": "310 Birch Ave", "status": "ok" },
+    { "id": "hours", "text": "Open 7am to 4pm Every Day", "set_as": ["Open 7am to 4pm", "Every Day"], "status": "ok" } ],
+  "dropped": ["photoreal drinks and bun", "maple leaves, plaid blanket, window bokeh", "brush banner behind the headline", "tick marks, leaf sketches, underlines", "pin, clock and cup icons", "small lantern emblem over the name", "'is here!' (filler round the headline)"] }

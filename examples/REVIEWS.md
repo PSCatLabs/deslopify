@@ -28,3 +28,16 @@ What we learned, now in the skill:
 - The maker repeats a layout without noticing. A reviewer who sees the whole set notices.
 - Round 3 passed a dove that round 4 caught 0.28 in from the trim. The fix for one round
   can cause the next round's fault, so every change goes back to a new reviewer.
+
+## The cold test
+
+An agent that had never seen the project was given the skill folder and the coffee slop, and
+told not to look at our version. It went through steps 1 to 4 and drew
+`coffee-cold/poster.png`: the sheet is the corner of the building, with the lantern hung on
+its edge. **No critic has reviewed it**, and the skill mentions a lantern among its examples,
+so it is not clean proof that the idea step works on a new business. It is proof that two
+people using the skill do not get the same poster.
+
+It also reported 21 problems. The worst was real: two prices could be swapped and the gates
+still passed. That one, the standalone file that cropped the page, and the unhelpful errors
+from a failed render are fixed, and swapped prices are now in the tests.

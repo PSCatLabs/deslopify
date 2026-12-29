@@ -15,7 +15,7 @@ Go through the facts and ask, in this order:
 
 Then the test: cover the name. Could the shop next door use it?
 
-An idea can also be purely typographic: the longest word run off the edge, one price
+An idea can also be purely typographic: the longest word run off the edge (mark that fact `"bleeds": true`), one price
 filling the sheet. "Tasteful type on a nice colour" is not an idea.
 
 Four that worked, in `examples/` of the repository:
@@ -36,15 +36,17 @@ should be at least twice the size of second. Everything else is quiet, and lines
 
 ## Type (the built-in faces)
 
+The names must be exact: a name pscat does not know is set in Helvetica.
+
 | Face | Voice | Good for |
 |---|---|---|
-| AvantGarde | Round, geometric, 1970 | Bold flat graphics, short words |
-| Bookman | Soft, warm, wide | Cafes, bakeries, anything friendly |
-| Palatino | Written with a pen; full accents | Menus, restaurants with some calm |
-| NewCenturySchlbk | Sturdy, plain-spoken | Trades, price lists, long-standing shops |
+| AvantGarde-Demi, -Book, and -Oblique of each | Round, geometric, 1970 | Bold flat graphics, short words |
+| Bookman-Demi, -Light, and Italic of each | Soft, warm, wide | Cafes, bakeries, anything friendly |
+| Palatino-Bold, -Roman, -Italic, -BoldItalic | Written with a pen; full accents | Menus, restaurants with some calm |
+| NewCenturySchlbk-Bold, -Roman, -Italic, -BoldItalic | Sturdy, plain-spoken | Trades, price lists, long-standing shops |
 | Helvetica-Narrow-Bold | A shout in a small space | Sales, hours, hardware, auto |
-| Times | Newspaper | Notices; dull at poster size |
-| ZapfChancery | Wedding invitation | Almost never |
+| Times-Bold, -Roman, -Italic, -BoldItalic | Newspaper | Notices; dull at poster size |
+| ZapfChancery-MediumItalic | Wedding invitation | Almost never |
 
 One family is usually enough: a bold, a regular, an italic. Prices in the bold.
 Everything of one rank is one size. Do not let `fitsay` size a list by word length: a kids'

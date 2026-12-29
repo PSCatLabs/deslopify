@@ -50,6 +50,35 @@ ul { padding-left: 1.1em; margin: 0 0 1em; max-width: 42em; }
 li { margin-bottom: .45em; }
 li::marker { color: var(--spot); }
 footer { padding-block: 40px 64px; border-top: 2px solid var(--ink); font-size: .9em; }
+.essay { max-width: 1000px; margin-inline: auto; padding-block: clamp(16px, 3vw, 48px) clamp(40px, 6vw, 96px); counter-reset: none; }
+.essay > *, .refs > * { max-width: 680px; margin-inline: auto; }
+.essay > h1 { max-width: 1000px; font-size: clamp(42px, 7vw, 104px); margin-bottom: .3em; }
+.essay > .film, .essay > .wide-fig, .essay > .scroll, .essay > .refs { max-width: 1000px; }
+.essay > .lede { margin-block: 1.2em 1.6em; }
+.essay h2 { font-size: clamp(30px, 3.4vw, 48px); margin-top: 1.5em; margin-bottom: .45em; }
+.essay h3 { margin-top: 1.5em; }
+.essay ol, .essay ul { padding-left: 1.3em; margin-bottom: 1.2em; }
+.essay ol li::marker { font-weight: 700; }
+.essay figure { margin-block: clamp(28px, 4vw, 48px); }
+.essay .wide-fig img { width: 100%; }
+.essay figcaption { color: var(--soft); font-size: .86em; margin-top: .8em; }
+.essay .say { font: 700 clamp(26px, 2.8vw, 40px)/1.12 Heros, "Arial Narrow", Arial, sans-serif; margin-block: 1em; text-wrap: balance; }
+.scroll { overflow-x: auto; margin-block: 1.6em; }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .9em; line-height: 1.4; }
+th { font-family: Heros, "Arial Narrow", Arial, sans-serif; text-align: left; font-size: 1.1em; border-bottom: 2px solid var(--ink); }
+th, td { padding: .6em 1.2em .6em 0; vertical-align: top; }
+td { border-bottom: 1px solid var(--line); }
+sup { line-height: 0; font-size: .72em; }
+.ref { font-family: Heros, "Arial Narrow", Arial, sans-serif; font-weight: 700; text-decoration: none; color: var(--spot); padding: 0 .15em; }
+:target { scroll-margin-top: 24px; }
+li:target, .ref:target { background: rgb(208 15 96 / .12); }
+.refs { border-top: 2px solid var(--ink); margin-top: clamp(40px, 6vw, 80px); }
+.refs ol { font-size: .88em; line-height: 1.45; }
+.refs .read { color: var(--soft); }
+.refs .back { text-decoration: none; color: var(--spot); }
+.series { display: block; border-top: 2px solid var(--ink); padding-block: 28px 56px; }
+.series ol { max-width: none; margin: 0; padding-left: 1.2em; font-size: clamp(22px, 2vw, 30px); display: flex; flex-wrap: wrap; gap: 8px 2.4em; }
+.series a[aria-current] { color: var(--spot); }
 @media (max-width: 860px) {
   .pair, .cols, .two { grid-template-columns: minmax(0, 1fr); }
   .lost { grid-template-columns: minmax(0, 1fr); }

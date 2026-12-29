@@ -1,0 +1,32 @@
+%!PS-Adobe-3.0
+%%Title: The colour of eight posters
+% pscat --page 1180x700 --dpi 144 --png ../media/hues.png hues.ps      (measure.py makes the data)
+(hues-data.ps) run
+/uni { findfont dup length 1 add dict copy dup /PSCatUnicode true put definefont pop } def
+/B /Helvetica-Narrow-Bold uni  /T /NewCenturySchlbk-Roman uni
+/blk { 0.09 0.09 0.11 setrgbcolor } def  /soft { 0.36 0.37 0.40 setrgbcolor } def
+/ctr { dup stringwidth pop 2 div neg 0 rmoveto show } def
+0.968 0.972 0.972 setrgbcolor clippath fill
+/R 104 def  /r0 34 def                                    % bar area, not length, shows the share
+/wheel { % [warm dark col [bins]] cx cy
+  /cy exch def /cx exch def aload pop /bins exch def pop pop /warm exch def
+  gsave cx cy translate 90 rotate                         % red at the top, then clockwise
+    0.88 setgray 0.8 setlinewidth newpath R 0 moveto 0 0 R 0 360 arc stroke
+    0 1 35 { /i exch def /v bins i get def v 0.002 gt {
+      /rr r0 dup mul v 0.55 div 1 2 copy gt { exch } if pop R dup mul r0 dup mul sub mul add sqrt def
+      i 0.5 add 36 div 0.80 0.80 sethsbcolor
+      newpath 0 0 rr i 10 mul neg 0.6 sub i 1 add 10 mul neg 0.6 add arcn
+              0 0 r0 i 1 add 10 mul neg 0.6 add i 10 mul neg 0.6 sub arc closepath fill } if } for
+  grestore
+  blk /B findfont 25 scalefont setfont cx cy 8 sub moveto warm 4 string cvs dup length 1 add string dup 0 4 -1 roll putinterval dup dup length 1 sub (%) putinterval ctr } def
+/names [ (Taqueria) (Pho house) (Coffee shop) (Barbers) ] def
+0 1 3 { /k exch def /x 262 k 246 mul add def
+  blk /B findfont 27 scalefont setfont x 652 moveto names k get ctr
+  hues k 2 mul get x 510 wheel   hues k 2 mul 1 add get x 246 wheel } for
+blk /B findfont 27 scalefont setfont 30 512 moveto (Original) show 30 248 moveto (Redesign) show
+soft /T findfont 17 scalefont setfont
+30 490 moveto (made by one) show 30 469 moveto (image model) show
+30 96 moveto (Each bar is a hue, red at the top and running clockwise through yellow, green and blue. Its area is that hue’s share) show
+30 72 moveto (of the poster’s coloured pixels. The number is the share between red and yellow. Near-greys are left out: that is most of) show
+30 48 moveto (both barber posters, so read those two with care.) show
+showpage

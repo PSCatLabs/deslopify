@@ -1,0 +1,81 @@
+<p class="lede">We have a method, four redesigns that we like, and some reviews. That isn’t proof. So this essay explains why we expect the approach to work, says exactly what we have shown so far, and lists what would change our minds.</p>
+
+<h2>The idea in one paragraph</h2>
+<p>If <a href="why-it-happens.html">slop comes from decisions nobody made</a>, then the cure is to make them, one at a time, where they can be seen. The facts go in a list. The idea goes in a sentence. The poster goes in a program, where every colour and every price is written down. A script checks what can be checked. Someone who didn’t make the poster judges the rest. And whatever only the owner can know goes back to the owner as a question.</p>
+
+<h2>1. It takes away the blanks</h2>
+<p>An image model falls back on its defaults when the request leaves something out.[[grade]] So leave less out. Here is the same poster as two sets of decisions.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Decision</th><th scope="col">The request said</th><th scope="col">The image model chose</th><th scope="col">We chose, and why</th></tr></thead>
+<tbody>
+<tr><td>Main picture</td><td>“Appetizing and professional”</td><td>Photoreal tacos nobody cooked</td><td>One taco in four layers, because there are four fillings</td></tr>
+<tr><td>Ground colour</td><td>Nothing</td><td>A dark, blurred courtyard</td><td>Hot pink, in the manner of the Mexico 68 Olympic graphics</td></tr>
+<tr><td>Read first</td><td>Nothing</td><td>The headline, then five things competing</td><td>Meant to be the taco, then $2.50. Reviewers often read “Taco Tuesday” second</td></tr>
+<tr><td>Lettering</td><td>Nothing</td><td>Brush, slab, serif, script and italic</td><td>One family, because the picture is doing the shouting</td></tr>
+<tr><td>The drink</td><td>Its name and price</td><td>A margarita half hidden by its own price badge</td><td>The taco’s half-circle turned over</td></tr>
+<tr><td>Ornament</td><td>Nothing</td><td>Tile, lantern, serape, nine sets of tick marks</td><td>One dove, because that is what <em>paloma</em> means</td></tr>
+</tbody></table></div>
+<p>You may disagree with everything in the last column. That’s the point of it: there is something to disagree with. “Why pink?” has an answer. “Why the lantern?” doesn’t.</p>
+<p>There is some evidence that limits help people to invent. Students asked to write a two-line rhyme did it more creatively when they had to include a particular word.[[haught]] That was 64 undergraduates writing greeting-card verse, so it only points our way. Designers often say the same about a tight brief.</p>
+
+<h2>2. It keeps the facts apart from the picture</h2>
+<p>In a generated image, the phone number is a picture of a phone number. Nothing in the file knows that it is a number, so checking it means reading it back off the picture.</p>
+<figure class="wide-fig"><img src="../media/enlarge.png" width="2360" height="940" loading="lazy" alt="Left: the digits 2290 from the AI-made poster, enlarged until the blurred pixels show. Right: the same digits from the redesign, with clean edges.">
+<figcaption>The last four digits of the taqueria’s number, enlarged to about the same height. Both are from our own examples.</figcaption></figure>
+<p>In ours, the number is text in a program, and beside it is a list of the facts it has to match. That makes some dull and valuable things possible. A script can fail the poster if a price is wrong, if it sits next to the wrong dish, if a word appears that nobody supplied, or if the type is too pale to read. When the price goes up, you change it in the program and in the list, and the script checks that they agree. It prints sharply at any size, because it’s made of outlines.</p>
+<p>This is the part of the argument we’re surest of, because we can test it by breaking things. We damage the posters in fifteen ways, and the script catches all fifteen. It isn’t complete. While writing this site we found that it misses letters which aren’t in the font, and that is <a href="https://github.com/PSCatLabs/deslopify/issues/1">the first thing to fix</a>. But it is a fault you can write down and close, for every poster at once.</p>
+
+<h2>3. The maker doesn’t mark its own work</h2>
+<p>Language models are poor at finding their own mistakes unaided. On reasoning problems, asking a model to look again without outside help often didn’t improve the answer, and sometimes made it worse.[[huang]] We have no such study for posters. We do have one sharp example. Our first barber poster passed every script. One blind reviewer liked it best of ours. Another ranked it <em>below</em> the slop it was meant to replace, and we threw it away and began again with a different idea.</p>
+<p>So every redesign goes to reviewers who don’t know what they are looking at. At least one slop original is in the pile under a neutral name. If a reviewer would print the slop, we ignore that reviewer.</p>
+
+<h3>But can a model judge a poster at all?</h3>
+<p>This is the strongest objection to what we do, and the research gives it real support.</p>
+<figure class="wide-fig"><img src="../media/agree.png" width="2360" height="880" loading="lazy" alt="Bar chart of how often each judge chose the design most designers chose. Tossing a coin: 50 percent. Best ready-made model: 54 percent. Small model trained on designers: 61 percent. One designer alone: 74 percent.">
+<figcaption>Data from Zhu and others.[[taste]] Drawn with PSCat.</figcaption></figure>
+<p>Professional designers ranked AI-made designs, and nine ready-made models agreed with the majority barely more often than a coin would.[[taste]] They were open models, and the ones we use weren’t among them. When another group damaged good layouts on purpose, some models hardly noticed.[[prism]] And in tests on text, all four families of model favoured their own family’s work, by 3 to 8 points in a hundred.[[who]] Four of our five rounds included Claude judging posters that Claude had drawn, and in three of them there was nobody else.</p>
+<p>Three things make us think the reviews are still worth having.</p>
+<ul>
+  <li><b>We ask for something you can check.</b> We want faults with a place and a reason, such as a shape too near the edge or an uneven gap. Models miss plenty of those too. But when one names a fault, you can go and look, and see whether it’s true.</li>
+  <li><b>We don’t use scores.</b> A number would hide how weak the judgment is. A reason shows it.</li>
+  <li><b>We treat it as a smoke alarm.</b> It is useful when it goes off. When it stays quiet, that proves little. In the third round, two reviewers saw the same coffee poster. One found nothing to fix, and the other wanted the headline moved before it was printed.</li>
+</ul>
+<p>Designers don’t agree with one another either. Twenty of them, comparing app screens, disagreed a great deal.[[dpref]] There is no perfect judge to find. But a person who knows the shop beats any reviewer we have, which is why the last step is always the owner.</p>
+
+<h2>4. It has to belong to one shop</h2>
+<p>The other steps can stop a poster from being wrong. Only this one can make it good. Before anything is drawn, the idea has to pass a test: cover the name, and ask if the shop next door could use it. Eighteen hours of broth became eighteen rings in a bowl. “&amp; Sons” became one tall barber pole and two short ones. (Two is our guess. The owner would have to say.)</p>
+<p>The test pushes against exactly what causes slop. Image models are good at what is typical of taquerias. The test throws out whatever is typical of taquerias. What’s left has to come from the facts of this one, and a model that has never been told them can’t supply it. We don’t always pass. Reviewers said that our bowl would suit another phở house, and none of them read its rings as hours.</p>
+<p>We tried this once with an agent that had only our instructions. It drew a coffee poster with a different layout but the same lantern and nearly the same colours, and a blind reviewer liked it better than ours. It was a single trial, and our instructions happened to mention a lantern.</p>
+
+<h2>5. The tool can’t do the worst things</h2>
+<p>Our skill draws flat shapes and type. PSCat can do more, watercolour and chalk among them, but nothing in it makes glowing cheese easy, or a photograph of food that doesn’t exist. For this job that is a guard rail: the easiest thing to make in an image generator is one of the hardest to make here.</p>
+<p>It’s only a guard rail. You can make a dull, crowded, thoughtless poster in PostScript. People managed it for years.</p>
+
+<h2>What we have shown, and what we haven’t</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Claim</th><th scope="col">Where it stands</th></tr></thead>
+<tbody>
+<tr><td>The facts can be checked by a script</td><td><b>Shown</b>, with one known hole</td></tr>
+<tr><td>The redesigns look less machine-made</td><td><b>Supported</b>: blind reviewers in five rounds, all of them AI models</td></tr>
+<tr><td>Reviewers prefer them to the originals</td><td><b>Mostly</b>: no reviewer would have printed an original, but one put our first barber below it</td></tr>
+<tr><td>Different runs give different posters</td><td><b>One trial</b>, and not a clean one</td></tr>
+<tr><td>The method beats simply asking the same AI for a better poster</td><td><b>Not tested</b></td></tr>
+<tr><td>Real designers think they’re good</td><td><b>Not tested</b></td></tr>
+<tr><td>They print well</td><td><b>Not tested</b></td></tr>
+<tr><td>They bring in more customers than slop does</td><td><b>Not tested</b>, and the one that matters most to an owner</td></tr>
+</tbody></table></div>
+<p>All four businesses are invented, and we made the slop ourselves. That was the fair way to begin, because it embarrasses nobody. It also means that nothing here has met a real owner with a real opinion.</p>
+
+<h2>The case against us</h2>
+<p><b>“It’s still AI.”</b> Yes. The word we object to is <em>slop</em>. We think the difference is that somebody decided and somebody checked. If you think the use of AI is the problem in itself, we haven’t answered you, and we won’t pretend to.</p>
+<p><b>“You’ve only moved the average.”</b> This one worries us. In every round whose reviews we kept, somebody said that our posters looked like the work of one hand: flat shapes, one big drawing, the same margins. If a hundred shops used this and got a hundred of those, we would have made a tidier version of the same problem. It’s <a href="https://github.com/PSCatLabs/deslopify/issues/15">an open problem</a>.</p>
+<p><b>“A designer would do it better.”</b> We agree. If the shop can afford one, hire one. A designer walks in, looks around, eats the soup and asks about the photograph by the till. We are trying to be better than the free thing, for people who were going to use the free thing.</p>
+
+<h2>What would change our minds</h2>
+<ol>
+  <li><b>The same AI does as well without our method.</b> We need to give it the same slop and a plain request, for shops it has never seen, and judge both blind. If it ties, most of this is ceremony. <a href="https://github.com/PSCatLabs/deslopify/issues/5">Issue 5</a></li>
+  <li><b>Our reviewers miss faults that we plant.</b> Then their praise means nothing. <a href="https://github.com/PSCatLabs/deslopify/issues/9">Issue 9</a></li>
+  <li><b>A working designer looks at the same pile and laughs.</b> <a href="https://github.com/PSCatLabs/deslopify/issues/12">Issue 12</a></li>
+</ol>
+<p>There is also a change that research suggests we should make. In one experiment with 33 people, mostly beginners, those who drew several versions of an advertisement before hearing any criticism did better than people who improved one version at a time. Their ads were clicked on more, and experts rated them higher.[[dow]] We still choose one idea and polish it. Choosing among three sketches is <a href="https://github.com/PSCatLabs/deslopify/issues/2">next on the list</a>.</p>
+<p>If you are a designer, a printer or a shop owner, you can settle more of this in ten minutes than we can in a month. <a href="https://github.com/PSCatLabs/deslopify/issues/12">Please do.</a></p>

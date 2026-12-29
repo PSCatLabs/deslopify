@@ -1,0 +1,60 @@
+%!PS
+% narrow.ps: how a thousand posters become one. An illustration, not data: the share that turns
+% at each step is chosen for the film.   psanim render narrow.ps -o ../media/narrow.mp4
+<< /Size [1280 720] /Duration 33.5 /FPS 30 /Title (How a thousand posters become one) >> animation
+/pkstage use /pkmotion use /pktype use
+<< /bg [0.965 0.970 0.970] /fg [0.09 0.09 0.11] /muted [0.42 0.43 0.46] /accent [0.89 0.07 0.42]
+   /title /Helvetica-Narrow-Bold /body /NewCenturySchlbk-Roman >> usetheme
+/COLS 14 def /ROWS 5 def /N COLS ROWS mul def  /w 62 def /h 88 def
+/cols [ [.89 .07 .42] [1 .74 .1] [.99 .95 .87] [.08 .19 .49] [.10 .32 .24] [.36 .62 .75] [.93 .42 .16] [.78 .85 .33] [.45 .20 .47] [.96 .72 .73] [.16 .16 .18] [.62 .11 .11] ] def
+/c { cols exch 12 mod get aload pop setrgbcolor } def
+17 srand
+/kit [ N { [ rand 12 mod rand 7 mod rand 11 mod 1 add ] } repeat ] def          % ground, drawing, ink offset
+kit 31 [0 3 1] put                                                              % the one that comes back: pink, with a taco
+/order [ 0 1 N 1 sub { } for ] def                                              % a shuffle: when each one turns
+N 1 sub -1 1 { /i exch def /j rand i 1 add mod def /q order i get def order i order j get put order j q put } for
+/one-of-a-kind { % k
+  kit exch get aload pop /o exch def /d exch def /g exch def
+  g c 0 0 w h rectfill  gsave 0 0 w h rectclip  g o add c
+  d 0 eq { newpath w 2 div 34 26 0 360 arc fill } if
+  d 1 eq { 0 1 4 { 18 mul 6 add 0 exch w 8 rectfill } for } if
+  d 2 eq { newpath 0 0 moveto w h lineto w 0 lineto closepath fill } if
+  d 3 eq { newpath w 2 div 10 28 0 180 arc closepath fill g c newpath w 2 div 10 17 0 180 arc closepath fill } if
+  d 4 eq { 6 6 50 40 rectfill 6 54 34 8 rectfill 6 68 22 8 rectfill } if
+  d 5 eq { 0 1 2 { /a exch def 0 1 3 { a 18 mul 7 add exch 20 mul 6 add 12 14 rectfill } for } for } if
+  d 6 eq { 8 6 12 h rectfill 26 6 12 52 rectfill 44 6 12 34 rectfill } if
+  grestore } def
+/default-one { % -     dark ground, emblem, brush banner, glowing food, a row of icons
+  .13 .08 .06 setrgbcolor 0 0 w h rectfill
+  .80 .60 .24 setrgbcolor newpath w 2 div 79 4 0 360 arc fill  12 68 38 3.5 rectfill
+  .62 .11 .09 setrgbcolor 7 54 48 9 rectfill
+  .78 .36 .10 setrgbcolor newpath 31 32 16 0 360 arc fill  .93 .62 .22 setrgbcolor newpath 28 35 9 0 360 arc fill
+  .80 .60 .24 setrgbcolor [15 31 47] { newpath 8 3 0 360 arc fill } forall } def
+/x0 1280 COLS w 18 add mul 18 sub sub 2 div def
+/at { /k exch def x0 k COLS mod w 18 add mul add  112 k COLS idiv h 12 add mul add } def
+/steps-at [ 6.2 14  10.4 30  14.6 47  18.8 62  23.0 70 ] def                       % time, how many have turned by then
+/when { % rank -> the time at which this one turns
+  /rk exch def /tt 99 def
+  0 2 8 { /m exch def rk steps-at m 1 add get lt tt 99 eq and
+    { /lo m 0 eq { 0 } { steps-at m 1 sub get } ifelse def
+      /tt steps-at m get rk lo sub steps-at m 1 add get lo sub div 1.9 mul add def } if } for tt } def
+/head { /title 48 face /fg ink 640 640 moveto showcenter } def
+/scene { ground
+  0 40 {
+    0 1 N 1 sub { /k exch def /t0 order k get when def
+      gsave k at translate
+        /s t0 dup 0.45 add /cubic-inout tween def                               % squeeze shut, open as the other
+        w 2 div 0 translate s 0.5 lt { 1 s 2 mul sub } { s 2 mul 1 sub } ifelse 0.02 add 1 scale w 2 div neg 0 translate
+        s 0.5 lt { k one-of-a-kind } { default-one } ifelse
+        k 31 eq { 28.6 29.4 /cubic-inout tween dup 0 gt { /f exch def gsave 0 0 w h f mul rectclip k one-of-a-kind grestore } { pop } ifelse } if
+      grestore } for
+  } during
+  0.3 5.6  { /fade /fade { (Think of all the posters there could be.) head } staged } during
+  5.8 9.8  { /fade /fade { (Keep the training pictures that score well for beauty.) head } staged } during
+  10.0 14.0 { /fade /fade { (Describe them in captions that leave things out.) head } staged } during
+  14.2 18.2 { /fade /fade { (Trade variety for a closer match to the words.) head } staged } during
+  18.4 22.4 { /fade /fade { (Tune it toward what most people like.) head } staged } during
+  22.6 27.6 { /fade /fade { (Then ask for “a poster for my taco restaurant”.) head } staged } during
+  28.0 40  { /fade /fade { (The others are still possible. Somebody has to choose one.) head } staged } during
+  0.6 40 { /fade /fade { /body 24 face /muted ink 640 52 moveto (An illustration of the argument, not a measurement.) showcenter } staged } during
+} def

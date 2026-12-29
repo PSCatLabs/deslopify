@@ -26,15 +26,22 @@ card.save("media/card.jpg", quality=90)
 PY
 # media/borrowed-letters.jpg is not rebuilt here: it is the top 400 px of examples/pho rendered with
 # Palatino-Bold and -Roman replaced by Chewy-Regular, from pscat's extras font pack (issue 1).
+python3 ../essays/build.py
+cd figures
+python3 measure.py
+"$PSCAT" --headless --page 1180x700 --dpi 144 --png ../media/hues.png hues.ps
+"$PSCAT" --headless --page 1180x440 --dpi 144 --png ../media/agree.png agree.ps
+"$PSCAT" --headless --page 1180x470 --dpi 144 --png ../media/enlarge.png enlarge.ps
+cd ..
 cd films
 "$PSCAT" --page 1180x760 --dpi 144 --png ../media/anatomy.png anatomy.ps
-for f in problem build workflow; do (
+for f in problem build workflow narrow; do (
   "$PSANIM" render $f.ps --scale 2 -q -o /tmp/deslopify-$f.mp4
   ffmpeg -y -loglevel error -i /tmp/deslopify-$f.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -crf 20 \
     -preset slow -pix_fmt yuv420p -movflags +faststart -an ../media/$f.mp4
   rm /tmp/deslopify-$f.mp4 ) & done
 wait
-for p in problem:26 build:20 workflow:37; do
+for p in problem:26 build:20 workflow:37 narrow:12.5; do
   ffmpeg -y -loglevel error -ss ${p#*:} -i ../media/${p%:*}.mp4 -frames:v 1 -q:v 3 ../media/${p%:*}-poster.jpg
 done
 ls -la ../media

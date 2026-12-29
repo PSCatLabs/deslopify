@@ -1,0 +1,44 @@
+<p class="lede">We have been hard on image models. They are also the best painters most of us will ever be able to call on. The mistake is asking one to do the whole poster. This essay is about giving it the part it is good at.</p>
+
+<h2>What it is good at, and what it can’t promise</h2>
+<p>An image model is good at light, weather, texture and paint. PSCat, on its own, isn’t. It can’t make a photograph, and its watercolour is a clever program, not a hand.</p>
+<p>The usual complaint against image models is that they can’t spell. That is out of date. PSCat’s own guide to working with image models reports a repeat test of one current model. Asked for a complete poster and a complete menu, six times each, it set <b>every word and every price correctly in all twelve</b>.[[hybrid]] If you came here to be told that AI garbles text, we can’t honestly say so any more.</p>
+<p>What it couldn’t do was less visible:</p>
+<ul>
+  <li><b>A code that scans.</b> Every sheet was asked to carry a QR code. All twelve looked right. None of them could be read.[[hybrid]]</li>
+  <li><b>A small change.</b> Asked to alter only the date on the poster, it got the date right, and redrew everything else as well. Outside that line, 42% of the poster’s pixels changed noticeably. So each correction is a new picture, to be proofread again from the top.[[hybrid]]</li>
+  <li><b>Print.</b> The type comes as pixels, about 127 to the inch at A4. Printers usually ask for 300.</li>
+  <li><b>A decision.</b> It will still put a banner on it, unless somebody says otherwise.</li>
+</ul>
+
+<h2>Split the job</h2>
+<p>So let the model paint, and let the program do everything that has to be right. There are two ways round, and both are described in the same guide.</p>
+<p><b>Paint first.</b> Ask for a background with no words in it and calm places left empty. Keep that file. Then set the type on top. This is easy, and it suits a mood: a sky, a sheet of watercolour paper.</p>
+<p><b>Draw first.</b> PSCat draws the composition in flat colour. The model is asked to repaint that drawing without moving anything. Then PSCat puts the words back, using the same coordinates it drew with. This takes more care, and it’s the one we prefer, because the idea stays with whoever made the drawing. When PSCat’s authors measured it on a mountain poster, the painted ridge followed the drawn one to within about a pixel on average. Small things strayed further.[[hybrid]]</p>
+%%BIRCH%%
+
+<h2>What it may paint</h2>
+<p>A better painter is also a better forger, so we have one firm rule.</p>
+<p class="say">It may paint the place, the weather or the mood. It may never paint the thing you sell.</p>
+<p>Birch trees on Birch Avenue make no promise to the customer. A painted latte does, and nobody in that shop poured it. If the poster needs the food, it needs the owner’s photograph of the food, or a drawing that nobody could mistake for one.</p>
+<p>The other rules follow from the earlier essays. Say what the painting is for before asking for it. Rule out the defaults by name: no golden haze, no brown, no glow. Never let it write a word. Paint once and then stop, because trying again until something looks nice is how the machine gets its decisions back. And tell the owner that a machine painted it.</p>
+
+<h2>Which model?</h2>
+<p>Our script takes any of four. They come from two places: the Codex tool that made our slop examples, and an earlier project of ours that had already worked out how to call the others.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">Where it runs</th><th scope="col">Cost of one painting</th><th scope="col">Worth knowing</th></tr></thead>
+<tbody>
+<tr><td>OpenAI’s image model, through Codex</td><td>Their computers</td><td>Part of a ChatGPT plan, with limits</td><td>The only one we have used for this so far</td></tr>
+<tr><td>FLUX.1 schnell, through mflux</td><td>Your own Mac</td><td>Nothing, after a download of about 10 GB</td><td>Nothing leaves the shop. The licence, Apache 2.0, allows commercial work</td></tr>
+<tr><td>FLUX.2 pro, at fal.ai</td><td>Their computers</td><td>About 8 cents with a layout, 5 without</td><td>Takes our drawing as the picture to edit</td></tr>
+<tr><td>Gemini 3.1 Flash Image</td><td>Google’s computers</td><td>About 7 cents</td><td>Takes our drawing as well</td></tr>
+</tbody></table></div>
+<p>Prices are list prices from December 2026. The script prints the cost and stops, unless you have told it to spend. We have tested that it stops. We haven’t yet compared the paintings.</p>
+<p>Would a different model have saved us from slop in the first place? We don’t know yet. <a href="why-it-happens.html">The research</a> suggests that most of them have narrow habits when the request is thin, though each may have its own. The fair test is to send the same four requests to all of them and put the results side by side. It’s <a href="https://github.com/PSCatLabs/deslopify/issues/16">on the list</a>.</p>
+
+<h2>Finding the right tool by meaning</h2>
+<p>The same thinking applies to typefaces. “Warm, a bit old-fashioned, good for a bakery” is a decision. “Bookman” is only a name, and you have to know it already. The same goes for PSCat’s libraries: somebody who wants “paint that bleeds at the edges” may not know to look for <code>pkwash</code>.</p>
+<p>Searching by meaning can bridge that. A small language model turns each description into a list of numbers, so that texts with similar meanings land near one another, and a request finds its neighbours even when they share no words. PSCatLabs has a tool for it, <a href="https://github.com/PSCatLabs/nosewise">nosewise</a>, which runs on your own machine and already searches PSCat’s libraries and skills.</p>
+<p>Does it help? Its own test is worth reading, because it isn’t an advertisement. Over 810 runs, AI agents given nosewise found the right part of PSCat about as often as agents given the same files and an ordinary text search. No more often. For the smaller model, it cut the reading by more than half. What made the real difference was having the descriptions at all: without PSCat’s text, one run in 216 was right.[[nose]]</p>
+<p>Fonts had no such text. PSCat could tell you a font’s name and its file, but nothing about how it looks. So we looked at them and wrote it down: <a href="https://github.com/PSCatLabs/deslopify/blob/main/plugin/skills/deslopify/references/fonts.md">57 typefaces</a>, each with its look, its mood, what it suits, what to keep it away from, and which characters it lacks. That turned up a trap. Seven of PSCat’s decorative faces have no dollar sign, and leave a blank without a word of warning. “$5” becomes “5”.</p>
+<p>A list of 57 is short enough for an agent to read whole, so for fonts the search is a convenience. It will matter more if the shelf grows. We have written sixteen test requests, from “doughnut shop, letters you could eat” to “stamped on a wooden crate of coffee beans”, and fixed the acceptable answers before running any of them. The result will go here, whatever it is.</p>

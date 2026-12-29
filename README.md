@@ -57,6 +57,12 @@ The PDF is RGB with 1/8 inch bleed and no crop marks: the print shop converts an
 The businesses, addresses and phone numbers are fictional. The originals were made with an
 image generator from a one-paragraph request each.
 
+## Essays
+
+[What AI slop is](https://pscatlabs.github.io/deslopify/essays/what-is-slop.html),
+[why it happens](https://pscatlabs.github.io/deslopify/essays/why-it-happens.html) and
+[why this approach should work](https://pscatlabs.github.io/deslopify/essays/why-this-works.html), with references.
+
 ## What's next
 
 Fifteen planned improvements, to the posters, the reviewers and the fonts, are in the

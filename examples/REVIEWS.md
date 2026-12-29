@@ -31,8 +31,9 @@ What we learned, now in the skill:
 - An empty review is not a pass. Codex hit its usage limit in round 3, left empty files and
   exited as if it had succeeded.
 - The maker repeats a layout without noticing. A reviewer who sees the whole set notices.
-- Round 3 passed a dove that round 4 caught 0.28 in from the trim. The fix for one round
-  can cause the next round's fault, so every change goes back to a new reviewer.
+- Round 4 caught a dove 0.28 in from the trim. It was not there in round 3: enlarging the dove
+  after that round caused it. The fix for one round can cause the next round's fault, so every
+  change goes back to a new reviewer.
 
 ## The cold test
 

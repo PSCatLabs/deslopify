@@ -1,0 +1,18 @@
+{"about": "Requests written before any search was run, with the faces that would be good answers. Right if one of them is in the first three.",
+ "queries": [
+  {"q": "warm friendly lettering for a neighbourhood bakery", "good": ["Bookman-Demi", "ZillaSlab", "BagelFatOne"]},
+  {"q": "carved inscription for a headstone", "good": ["Lapidary", "Cinzel"]},
+  {"q": "looks like it was typed on an old machine", "good": ["SpecialElite", "CourierPrime"]},
+  {"q": "saloon in the wild west", "good": ["Rye"]},
+  {"q": "fits a very long shop name on one line and still shouts", "good": ["Helvetica-Narrow-Bold", "Anton", "Oswald", "BebasNeue"]},
+  {"q": "doughnut shop, letters you could eat", "good": ["BagelFatOne", "Chewy"]},
+  {"q": "a tasting menu in an expensive restaurant", "good": ["EBGaramond", "Palatino-Bold", "PlayfairDisplay", "Lora"]},
+  {"q": "bus stop display board", "good": ["Diode7"]},
+  {"q": "for people who have trouble seeing", "good": ["AtkinsonHyperlegible", "NewCenturySchlbk-Bold"]},
+  {"q": "prohibition era cocktail lounge", "good": ["Limelight", "SpecialElite", "AbrilFatface"]},
+  {"q": "tattoo studio", "good": ["PirataOne", "UnifrakturMaguntia"]},
+  {"q": "Swiss watch repair, precise and without decoration", "good": ["Helvetica-Bold", "Jost", "AvantGarde-Demi", "JetBrainsMono"]},
+  {"q": "old established family barber", "good": ["NewCenturySchlbk-Bold", "LibreBaskerville"]},
+  {"q": "seaside ice cream van", "good": ["Pacifico", "BagelFatOne", "Chewy"]},
+  {"q": "stamped on a wooden crate of coffee beans", "good": ["StardosStencil"]},
+  {"q": "tailor and mending", "good": ["Stitchwork"]}]}

@@ -14,7 +14,9 @@ with bleed. Every price is a string in a file, so it can be corrected in seconds
 **What this does not do.** It does not redraw the photoreal food. That food was
 never cooked in that kitchen, and a drawing or a stock photo of someone else's
 tacos has the same fault. The picture is made of type, colour and flat drawing,
-or it is the owner's own photograph.
+or it is the owner's own photograph. An image model may paint the place, the weather or
+the mood behind the words, never the thing for sale: see
+[references/painting.md](references/painting.md).
 
 ## You need
 
@@ -89,7 +91,11 @@ same poster. A tasteful template repeated is the same fault.
 - State the idea in a comment at the top. If a mark on the page does not serve it, cut the mark.
 - Set all text with the helpers. A bare `show` is invisible to the checks, so it fails them.
 - Type is UTF-8 through `/New /Base face`: write Phở, 4–7pm and ’ as they are.
-- Use the standard 35 fonts, two families at most. Others need a font pack, so ask first.
+- Choose type from [references/fonts.md](references/fonts.md), which says how each face looks,
+  what it suits and which characters it lacks. Use the standard 35 fonts, two families at most.
+  Others need a font pack, so ask first.
+- If the `nosewise` MCP tools or command are there, search PSCat's libraries by meaning before
+  drawing something hard from scratch ("paint that bleeds at the edges"). Do not install it unasked.
 - The helpers work under `rotate`, `scale` and `concat`, so type can slant or climb.
 - The built-in bolds are loose or tight at headline size. Look, then track: `/DSTrackEm` (in
   ems) is what `fitsay` and `fitsize` use, `/Track` (in points) is what `say` uses.

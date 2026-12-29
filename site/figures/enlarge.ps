@@ -1,0 +1,16 @@
+%!PS-Adobe-3.0
+%%Title: Pixels and outlines
+% pscat --page 1180x470 --dpi 144 --png ../media/enlarge.png enlarge.ps   (measure.py makes pixels.jpg)
+/uni { findfont dup length 1 add dict copy dup /PSCatUnicode true put definefont pop } def
+/B /Helvetica-Narrow-Bold uni  /T /NewCenturySchlbk-Roman uni  /C /AvantGarde-Demi uni
+0.968 0.972 0.972 setrgbcolor clippath fill
+gsave 30 120 translate 546 312 scale /DeviceRGB setcolorspace
+<< /ImageType 1 /Width 1176 /Height 672 /BitsPerComponent 8 /Decode [0 1 0 1 0 1]
+   /ImageMatrix [1176 0 0 -672 0 672] /DataSource (pixels.jpg) (r) file /DCTDecode filter >> image grestore
+0.89 0.07 0.42 setrgbcolor 604 120 546 312 rectfill
+0.99 0.95 0.87 setrgbcolor /C findfont 236 scalefont setfont 877 (2290) stringwidth pop 2 div sub 190 moveto (2290) show
+0.09 0.09 0.11 setrgbcolor /B findfont 25 scalefont setfont
+30 78 moveto (The original: a picture of a phone number) show 604 78 moveto (The redesign: the phone number) show
+0.36 0.37 0.40 setrgbcolor /T findfont 17 scalefont setfont
+30 50 moveto (109 pixels to the inch if it is printed 11 inches wide.) show 604 50 moveto (Outlines. It has no pixels to run out of.) show
+showpage

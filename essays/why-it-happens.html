@@ -1,0 +1,54 @@
+<p class="lede">There are two questions here. Why does the machine give everyone the same poster? And why do sensible people print it? The first has a good deal of research behind it. The second is mostly common sense, and it matters more.</p>
+
+<figure class="film"><video controls preload="metadata" playsinline poster="../media/narrow-poster.jpg" width="1920" height="1080" aria-describedby="nf"><source src="../media/narrow.mp4" type="video/mp4"></video>
+<figcaption id="nf">33 seconds, silent. Seventy different posters turn into one default, a few at a time, as each step below is applied. At the end one of them comes back. It illustrates the argument; the numbers in it are not measurements.</figcaption></figure>
+
+<h2>Part one: the machine</h2>
+
+<h3>1. The request is nearly empty</h3>
+<p>Our request for the taqueria gave the name, the offer, the prices and the hours, and ended “make it look appetizing and professional”. That settles the facts and makes a wish. It doesn’t mention the colour, the lettering, the layout, what to read first or what to leave out. A designer would come back with questions. An image generator comes back with a picture, so it must answer all of those questions itself.</p>
+<p>It answers them in much the same way each time. One study measured variety across twelve image models and 720,000 pictures. All twelve showed limited variety, and the stronger models showed less. The authors describe default behaviours: ask for a cookie without saying what shape, and 98% of the time you get a round one. They trace much of this to training captions that never mention such things.[[grade]] A caption that says “a cookie” under a round cookie teaches the model that round goes without saying.</p>
+<p>Our four posters look like the same effect. Nobody asked for a banner. Nobody said not to have one.</p>
+
+<h3>2. The training pictures were picked by a taste machine</h3>
+<p>Image models learn from enormous collections, and somebody has to throw out the rubbish. That is often done with another model, which gives each picture a score for beauty. One of these, the LAION-Aesthetics Predictor, has been widely used to choose training pictures for models such as Stable Diffusion.</p>
+<p>Researchers who audited it asked whose idea of beauty it holds. Among art images, it gave its highest marks to realistic landscapes, city views and portraits by Western and Japanese artists.[[gaze]] Krea, a company that trains image models, reports its own complaint about the same scorer: it leans toward blurred backgrounds, soft textures and bright pictures.[[krea]]</p>
+
+<h3>3. Variety is traded for obedience</h3>
+<p>Many image generators have a control, usually out of sight, for how closely to follow the words. The 2022 paper that introduced the common method says plainly what it costs: you gain quality in each picture and lose variety between them.[[cfg]] That is a sensible trade if you want <em>one</em> good picture. It is a poor one for a street where forty shops are asking.</p>
+
+<h3>4. Then it is tuned to what most people like</h3>
+<p>Finally, many models are adjusted using people’s choices between pairs of pictures, or a scoring model built from those choices. Several groups have found that this narrows the results. One calls it preference mode collapse: the model settles on a few high-scoring looks, such as a single style, or too much light.[[d2]] Another found that this kind of tuning improves how well pictures match people’s preferences, but often makes them less varied.[[refl]]</p>
+<p>Krea is unusually frank about it. When it tuned on big public collections of people’s preferences, it got symmetrical, simple layouts, soft textures and a collapse in the range of colours. It calls the result the “AI look”. Its cure was to stop trying to please everyone, and train on its own taste, collected with clear art direction.[[krea]] It has a product to sell, so weigh that as you like. It matches what the academic groups found.</p>
+<p>Why would popular choice lead to sameness? One suggestion, from work on text models, is that people comparing two answers tend to favour the more familiar one, and the training turns that lean up until little else is left.[[vs]] It fits an older finding in psychology. Shown sets of dot patterns and simple shapes, people preferred the most typical examples, partly because those are the easiest to take in.[[wink]] Dots aren’t posters, so this is a hint and no more. But it would explain something odd about slop: each piece is quite likeable, and all of it together is unbearable.</p>
+
+<h3>5. A place becomes its props</h3>
+<p>The taqueria got a serape, painted tiles and a lantern. The phở house got a conical hat, a lotus and a pagoda. In 2023 the magazine <cite>Rest of World</cite> made 3,000 pictures with one popular generator, asking for ordinary things from different countries. A Mexican person was usually a man in a sombrero. Of a hundred plates of American food, 84 had a US flag somewhere on them.[[row]] When a word like “Mexican” is all the model has to go on, it reaches for whatever most often sits beside that word.</p>
+<p>For a restaurant that is the opposite of what is needed. The props say what <em>kind</em> of place it is. The customer knows that already, from the word “taqueria”. What they don’t know is why they should come to this one.</p>
+
+<h3>What happens with nobody in the loop</h3>
+<p>One experiment took the person out altogether. An image model drew a picture, a second model described it, the first drew the description, and so on for a hundred rounds. They ran 700 of these chains, from varied starting points and with the randomness set at seven different levels. All of them drifted to a small set of stock scenes: the authors count twelve, among them stormy lighthouses and grand interiors. Their name for it is “visual elevator music”.[[hintze]]</p>
+<p>Nobody makes a poster that way, so it isn’t a direct explanation. It does show which way things roll when no one is steering. An owner who asks a chatbot for the prompt, and prints what the image model makes of it, has taken one step of that walk.</p>
+
+<h2>Part two: the people</h2>
+
+<h3>It’s quick, it’s cheap, and the rent is due</h3>
+<p>One San Francisco owner told a reporter that time is money: the work took under a week, when designing such things used to take that owner several. Another put up an AI menu board just to tell the street they were open. In the same article, a commercial sign printer said that a simple logo made of type starts at $100 to $300.[[sf]] For a big company that is nothing. For a new café in its first month it is a choice between things.</p>
+<p>Owners care about a great many things, and this one arrived looking solved.</p>
+
+<h3>It looks finished, so you stop</h3>
+<p>In a study of sixty people working on a visual design task, those helped by an image generator stuck more closely to the example they had been shown. They came up with fewer ideas, with less variety and less originality, than people working without it.[[fix]] The example there came from the researchers, not from the generator, but we suspect that a glossy first result holds people in the same way.</p>
+
+<h3>Everyone gains a little, and the street loses</h3>
+<p>This may be the most important reason. In an experiment with short stories, writers who were given ideas by an AI wrote stories that readers rated as better, and the weaker writers gained most. But those stories were also more like each other. The authors compare it to a social dilemma: each writer is better off, and everyone together ends up with less.[[doshi]]</p>
+<p>Now put that on a street. The owner who can’t draw gets a better-looking poster than they could have made. That is a real gain, and it’s silly to deny it. Then the next shop does the same, and the next. A poster’s first job is to be the one you notice. When every shop has the same good-looking poster, nobody notices any of them.</p>
+<p>No single owner can see this from inside one shop. We think it is the best argument for doing something about it.</p>
+
+<h2>What we don’t know</h2>
+<ul>
+  <li><b>What happened inside the model that made our posters.</b> It is a closed product. The findings above are about models that researchers could open or test. We assume that the same pressures apply, and we can’t prove it.</li>
+  <li><b>How much each cause matters.</b> No study we found separates them for posters.</li>
+  <li><b>Whether it is an “average”.</b> People often say that AI gives you the average of everything. That is a fair picture of the effect, but the steps above aren’t averaging. They are closer to a series of filters, each letting through a little less.</li>
+  <li><b>Whether it will last.</b> The researchers cited here are working on fixes, and some of them report progress. A future model may offer forty different posters for forty shops. It still won’t know how many sons the barber has.</li>
+</ul>
+<p>Both halves of the explanation point to the same place. The machine fills in whatever nobody decides, and the owner has no time to decide it. So a cure has to make deciding cheap. <a href="why-this-works.html">The last essay</a> is about whether ours does.</p>

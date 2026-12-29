@@ -1,0 +1,22 @@
+%!PS-Adobe-3.0
+%%Title: How often each judge picks the design most designers picked
+% pscat --page 1180x440 --dpi 144 --png ../media/agree.png agree.ps
+/uni { findfont dup length 1 add dict copy dup /PSCatUnicode true put definefont pop } def
+/B /Helvetica-Narrow-Bold uni  /T /NewCenturySchlbk-Roman uni
+/blk { 0.09 0.09 0.11 setrgbcolor } def  /soft { 0.36 0.37 0.40 setrgbcolor } def
+0.968 0.972 0.972 setrgbcolor clippath fill
+0 -34 translate
+/X 430 def /W 640 def                                     % 0 to 100% runs W points from X
+/row { /spot exch def /lab exch def /v exch def /y exch def
+  blk /B findfont 26 scalefont setfont X 18 sub lab stringwidth pop sub y 13 add moveto lab show
+  spot { 0.89 0.07 0.42 } { 0.70 0.71 0.73 } ifelse setrgbcolor X y v 100 div W mul 44 rectfill
+  blk X v 100 div W mul add 12 add y 13 add moveto v 3 string cvs show (%) show } def
+376 50 (Tossing a coin) false row
+306 54 (Best ready-made model) true row
+236 61 (Small model trained on designers) false row
+166 74 (One designer, alone) false row
+soft 1 setlinewidth [4 4] 0 setdash newpath X W 2 div add 150 moveto 0 285 rlineto stroke [] 0 setdash
+/T findfont 17 scalefont setfont
+30 96 moveto (Pairs of AI-made designs; how often each judge chose the one most of the designers chose. Rounded from 0.543, 0.611 and) show
+30 72 moveto (0.741 in the TASTE study. The nine ready-made models were open ones.) show
+showpage

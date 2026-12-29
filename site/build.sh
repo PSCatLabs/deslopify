@@ -24,6 +24,8 @@ card = Image.new("RGB", (1200, 630), (247, 248, 248))
 for i, im in enumerate(a): card.paste(im.resize((272, 420), L), (32 + i * 288, 105))
 card.save("media/card.jpg", quality=90)
 PY
+# media/borrowed-letters.jpg is not rebuilt here: it is the top 400 px of examples/pho rendered with
+# Palatino-Bold and -Roman replaced by Chewy-Regular, from pscat's extras font pack (issue 1).
 cd films
 "$PSCAT" --page 1180x760 --dpi 144 --png ../media/anatomy.png anatomy.ps
 for f in problem build workflow; do (

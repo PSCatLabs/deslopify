@@ -20,6 +20,7 @@
     <a href="#why">Why it happens</a>
     <a href="#how">How it works</a>
     <a href="#use">Use it</a>
+    <a href="#next">What’s next</a>
     <a href="https://github.com/PSCatLabs/deslopify">GitHub</a>
   </nav>
 </header>
@@ -145,8 +146,8 @@
   <div class="two">
     <div>
       <h3>A script decides if it is correct</h3>
-      <p>The poster is a program, so it can be tested like one. The check fails if a price is wrong or sits beside the wrong item, a phone number is missing, a word appears that nobody supplied, the type is too small or too faint, text sits too near the edge, or a font was quietly swapped. We break the posters on purpose, fifteen ways, to be sure it notices.</p>
-      <p>It caught us. Marigold lettering on that pink looked wonderful and measured 2.7 to 1. It needs 3. And we caught the check: an agent trying the skill for the first time swapped two prices and it passed. Now it doesn’t.</p>
+      <p>The poster is a program, so it can be tested like one. The check fails if a price is wrong or sits beside the wrong item, a phone number is missing, a word appears that nobody supplied, the type is too small or too faint, text sits too near the edge, or a font’s name is wrong. We break the posters on purpose, fifteen ways, to be sure it notices.</p>
+      <p>It caught us. Marigold lettering on that pink looked wonderful and measured 2.7 to 1. It needs 3. And we caught the check: an agent trying the skill for the first time swapped two prices and it passed. Now it doesn’t. It still has <a href="#next">a hole we haven’t closed</a>.</p>
     </div>
     <div>
       <h3>Someone else decides if it is good</h3>
@@ -208,6 +209,51 @@ codex plugin add deslopify@deslopify</code></pre>
     <li><b>Know the business.</b> It works from what is on the poster. Ten minutes with the owner will find a better idea than any model.</li>
     <li><b>Replace a designer.</b> If the shop can afford one, that is the better answer.</li>
   </ul>
+</section>
+<section id="next">
+  <h2>What’s next</h2>
+  <p class="intro">Fifteen ways to make the posters better, each <a href="https://github.com/PSCatLabs/deslopify/issues">an open issue</a> with a test that would close it. None of this is built yet.</p>
+
+  <figure class="proof">
+    <img src="media/borrowed-letters.jpg" width="1584" height="400" loading="lazy" alt="The name Phở Hạnh in a fat cartoon typeface, with the ở and the ạ in a thin, plain, different one">
+    <figcaption><b>First, a bug.</b> We set the phở poster in a font with no Vietnamese letters. Two in the name were borrowed from another font, and every check passed. Worse, a Korean address set in a built-in font left a blank space, and that passed too. The people it would hurt are the ones whose names aren’t plain English. <a href="https://github.com/PSCatLabs/deslopify/issues/1">Issue 1</a></figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <h3>Better posters</h3>
+      <ul>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/2">Sketch three ideas and choose blind</a> before finishing one. Our worst mistake was polishing the wrong idea.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/3">Measure what reviewers keep finding</a>: shapes too near the edge, uneven gaps.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/4">Use the owner’s own photo</a>, and make a phone picture look chosen.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/5">Test it on shops the skill has never heard of</a>, against the same request without the skill.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/6">Give the print shop a proper file</a>: crop marks, trim size, a warning about colours that will dull.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Better reviewers</h3>
+      <ul>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/7">Never let a model pass its own family’s work</a>, and ask twice in a different order.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/8">Mix in a good poster as well as the slop</a>, to catch a reviewer who hates everything.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/9">Plant faults and count what they catch.</a> We test the scripts this way, but not yet the reviewers.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/10">Show them close-ups</a>, not only the whole sheet.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/11">Collect people’s choices</a> and show reviewers the nearest ones.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/12">Ask a real designer and a real print shop.</a> Nobody has yet. If that’s you, please do.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>More type, more looks</h3>
+      <ul>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/13">A tested shelf of fonts</a>, with the languages each can really set. Of the 40 extra faces we tried, 12 had every Vietnamese letter we tested.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/14">Kern the headlines.</a> The fonts know how close A and V should sit. We don’t use it yet.</li>
+        <li><a href="https://github.com/PSCatLabs/deslopify/issues/15">More structures, colours and techniques.</a> Three rounds of reviewers said our posters look like one hand. They’re right.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Could we train a model to judge?</h3>
+  <p>Not first. In <a href="https://arxiv.org/abs/2605.20731">one study</a> of AI-made designs, professional designers ranked the work and no ready-made model matched the majority more than 55% of the time. Tossing a coin gets 50. A small model trained on their choices reached 61. One designer alone reached 74.</p>
+  <p>Designers disagree too. In <a href="https://arxiv.org/abs/2511.20513">another</a>, twenty of them judged app screens, and a model fitted to one person’s taste predicted that person better than one trained on everybody’s, with far fewer examples. So the first step is to collect choices from people whose taste we trust. A trained model might then sort candidates. It should never have the last word.</p>
 </section>
 </main>
 

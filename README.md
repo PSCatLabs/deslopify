@@ -38,7 +38,8 @@ Pillow. Set `DESLOP_PSCAT` to use a pscat that is not on your `PATH`.
 2. **Idea.** One picture only this shop could use.
 3. **Program.** `poster.ps`, type and flat drawing.
 4. **Gates.** `check.py` fails wrong, missing or swapped facts, invented words, small or faint type,
-   text near the trim, and swapped fonts.
+   text near the trim, and misspelled font names. It does not yet notice single letters
+   that are missing or borrowed from another font (#1).
 5. **Critics.** Reviewers who know nothing about the project judge it blind, next to the original.
 6. **Owner.** A before-and-after, the PDF, and a list of questions.
 
@@ -55,6 +56,11 @@ The PDF is RGB with 1/8 inch bleed and no crop marks: the print shop converts an
 
 The businesses, addresses and phone numbers are fictional. The originals were made with an
 image generator from a one-paragraph request each.
+
+## What's next
+
+Fifteen planned improvements, to the posters, the reviewers and the fonts, are in the
+[issues](https://github.com/PSCatLabs/deslopify/issues). Each has a test that would close it.
 
 ## Licence
 

@@ -39,6 +39,10 @@ nav a { text-decoration: none; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-bottom: clamp(28px, 3vw, 48px); }
 .lost { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(28px, 4vw, 56px); border-top: 2px solid var(--ink); }
+.proof { margin: 0 0 clamp(36px, 5vw, 72px); }
+.proof img { width: 100%; box-shadow: 0 0 0 1px var(--line); }
+.proof figcaption { max-width: 44em; margin-top: 1.1em; }
+#next > h3 { margin-top: clamp(28px, 4vw, 56px); }
 pre { background: #fff; border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; margin: 0 0 1em; }
 code { font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 #use h3:not(.two h3) { margin-top: 1.4em; }

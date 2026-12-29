@@ -2,7 +2,9 @@
 
 Give this brief, unchanged, to a reviewer who has not seen the work being made:
 a fresh agent, and if you can a different model. It gets image files with neutral
-names and nothing else. No rationale, no source, no "this is the redesign".
+names and nothing else. No rationale, no source, no "this is the redesign". You may add
+plain facts that stop false alarms: the print size, that the artwork is vector with bleed,
+that a phone number is a placeholder. Tell it to look only at those files.
 
 Always slip the slop original into the pile under a neutral name. It is the
 control. A critic who ships the original has no standing to judge the redesign:

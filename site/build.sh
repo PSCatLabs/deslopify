@@ -17,6 +17,7 @@ for d in ("taqueria", "pho", "coffee", "barber"):
     put(s, f"media/{d}-before.jpg", 1300); put(p, f"media/{d}-after.jpg", 1500, 90)
 put("../examples/taqueria/poster.png", "films/img/build-final.jpg", 1280, 92)
 put("../examples/taqueria/slop.png", "films/img/anatomy.jpg", 1312)
+put("../examples/coffee-cold/poster.png", "media/coffee-cold.jpg", 1500, 90)
 put("../examples/barber/rounds/round1.png", "media/barber-round1.jpg", 1000, 88)
 a = [Image.open(f"../examples/{d}/poster.png").convert("RGB").resize((330, 510), L) for d in ("taqueria", "pho", "coffee", "barber")]
 card = Image.new("RGB", (1200, 630), (247, 248, 248))

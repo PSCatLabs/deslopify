@@ -142,7 +142,7 @@ You made it, so you cannot judge it. Follow
    the idea is "none", or ranks the redesign under the original, go back to step 2: do
    not polish a poster that has no idea.
 6. Run the gates again, then a **new** reviewer. Stop when a round has no BLOCKER and no
-   FIX, or after three rounds. After three, show the user what is still open. Do not
+   FIX, or after three rounds unless the user wants more. After three, show the user what is still open. Do not
    call it finished.
 
 Keep each round's image and review in `job/rounds/`.

@@ -12,11 +12,16 @@ The slop originals were always mixed in as a control. Images from each round are
 | 3 | Claude | revise | revise | ship | ship |
 | 3 | Claude, second model | revise | revise | revise | ship |
 | 4 | Claude | revise | ship | revise | ship |
+| 5 | Claude | ship | ship | ship | |
 
 After round 4 its three remaining FIX items (two spots touching the taqueria's price, the
 dove too near the trim, an uneven gap under the coffee lantern's roof) were made, along with
-two of its smaller notes on the pho bowl. **Those last edits passed the gates but have not
-been in front of another reviewer.**
+two of its smaller notes on the pho bowl. Round 5 saw those versions and passed them, with TASTE
+notes only. The slop control was rejected in every round.
+
+The full reviews are in `reviews/`, except round 1's Claude review, whose text was not kept.
+Rounds 3 to 5 are Claude only, because Codex had reached its usage limit. No human designer
+has reviewed any of this, and no print shop has printed it.
 
 What we learned, now in the skill:
 
@@ -34,7 +39,8 @@ What we learned, now in the skill:
 An agent that had never seen the project was given the skill folder and the coffee slop, and
 told not to look at our version. It went through steps 1 to 4 and drew
 `coffee-cold/poster.png`: the sheet is the corner of the building, with the lantern hung on
-its edge. **No critic has reviewed it**, and the skill mentions a lantern among its examples,
+its edge. The round 5 reviewer saw it beside ours
+and ranked it first of everything. But the skill mentions a lantern among its examples,
 so it is not clean proof that the idea step works on a new business. It is proof that two
 people using the skill do not get the same poster.
 

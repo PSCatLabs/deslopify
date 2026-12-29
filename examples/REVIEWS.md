@@ -17,7 +17,7 @@ The slop originals were always mixed in as a control. Images from each round are
 After round 4 its three remaining FIX items (two spots touching the taqueria's price, the
 dove too near the trim, an uneven gap under the coffee lantern's roof) were made, along with
 two of its smaller notes on the pho bowl. Round 5 saw those versions and passed them, with TASTE
-notes only. The slop control was rejected in every round.
+notes only. No reviewer in any round would have shipped a slop original.
 
 The full reviews are in `reviews/`, except round 1's Claude review, whose text was not kept.
 Rounds 3 to 5 are Claude only, because Codex had reached its usage limit. No human designer

@@ -1,0 +1,49 @@
+%!PS-Adobe-3.0
+%%Title: Corner Lantern Coffee, fall menu
+%%DeslopTrim: 792 1224
+(lib/deslop/poster.ps) run
+% IDEA: a lantern has four panes and the menu has four lines. The menu is the
+% light. Below it the offer is drawn, not described: ten cups, the tenth lit.
+792 1224 poster
+/Demi /Bookman-Demi face  /Ital /Bookman-LightItalic face  /Light /Bookman-Light face
+/pine { 0.055 0.215 0.185 } def   /lit { 1.00 0.86 0.45 } def
+/milk { 0.97 0.94 0.85 } def      /leaf { 0.93 0.42 0.20 } def
+/M 56 def
+pine ground
+
+% ---- name -------------------------------------------------------------------
+milk ink /Demi 38 setface (Corner Lantern Coffee) 396 1130 sayc
+
+% ---- the lantern ------------------------------------------------------------
+/lx 116 def /lw 560 def /ly 478 def /lh 440 def        % the glass
+milk ink
+gsave 7 setlinewidth newpath 396 1058 34 0 360 arc stroke grestore           % ring
+newpath 366 1022 60 14 rectfill
+newpath lx 34 sub ly lh add 14 add moveto                                    % roof
+  lx 60 add ly lh add 40 add  330 ly lh add 60 add 340 1022 curveto
+  452 1022 lineto
+  462 ly lh add 60 add  lx lw add 60 sub ly lh add 40 add  lx lw add 34 add ly lh add 14 add curveto
+closepath fill
+lx 14 sub ly 14 sub lw 28 add lh 28 add rectfill                             % frame
+lx 40 sub ly 44 sub lw 80 add 22 rectfill                                    % foot
+/gap 14 def /pw lw gap sub 2 div def /ph lh gap sub 2 div def
+/pane { % (line1) (line2) (price) col row
+  /rw exch def /cl exch def /pr exch def /l2 exch def /l1 exch def
+  /px lx cl pw gap add mul add def /py ly rw ph gap add mul add def
+  lit ink px py pw ph rectfill  pine ink
+  /Demi 35 setface l1 px 22 add py ph add 52 sub say  l2 px 22 add py ph add 92 sub say
+  /Light 62 setface pr px 20 add py 26 add say } def
+(Maple) (Oat Latte) ($6) 0 1 pane          (Pumpkin) (Cold Brew) ($5.50) 1 1 pane
+(Apple) (Cider) ($4.50) 0 0 pane           (Cardamom) (Bun) ($4) 1 0 pane
+
+% ---- headline ---------------------------------------------------------------
+milk ink (Fall menu is here!) /Demi M 3 sub 328 PW M 2 mul sub 4 add fitsay pop
+
+% ---- the offer, counted out ---------------------------------------------------
+/cr 25 def /cs PW M 2 mul sub cr 2 mul sub 9 div def
+0 1 9 { /i exch def /ccx M cr add i cs mul add def
+  i 9 eq { leaf ink newpath ccx 246 cr 0 360 arc fill }
+         { milk ink 3 setlinewidth newpath ccx 246 cr 1.5 sub 0 360 arc stroke } ifelse } for
+milk ink (Buy 9 drinks, get the 10th free) /Ital M 158 PW M 2 mul sub fitsay pop
+/Light 23 setface (310 Birch Ave) M 66 say  (Open 7am to 4pm every day) PW M sub 66 sayr
+showpage

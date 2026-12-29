@@ -1,0 +1,93 @@
+{
+ "business": "Delgado & Sons Barbers",
+ "kind": "barbershop",
+ "trim": [
+  792,
+  1224
+ ],
+ "message": "Haircut $30, walk in",
+ "facts": [
+  {
+   "id": "name",
+   "text": "Delgado & Sons Barbers",
+   "set_as": [
+    "Delgado & Sons",
+    "Barbers"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "s1",
+   "text": "Haircut",
+   "status": "ok"
+  },
+  {
+   "id": "p1",
+   "text": "$30",
+   "status": "ok"
+  },
+  {
+   "id": "s2",
+   "text": "Beard Trim",
+   "status": "ok"
+  },
+  {
+   "id": "p2",
+   "text": "$18",
+   "status": "ok"
+  },
+  {
+   "id": "s3",
+   "text": "Hot Towel Shave",
+   "status": "ok"
+  },
+  {
+   "id": "p3",
+   "text": "$35",
+   "status": "ok"
+  },
+  {
+   "id": "s4",
+   "text": "Kids Cut",
+   "status": "ok"
+  },
+  {
+   "id": "p4",
+   "text": "$20",
+   "status": "ok"
+  },
+  {
+   "id": "walk",
+   "text": "Walk-ins welcome",
+   "status": "confirm",
+   "set_as": [
+    "Walk-ins",
+    "welcome"
+   ],
+   "note": "the owner wrote 'Walk ins'; the hyphen was added"
+  },
+  {
+   "id": "hours",
+   "text": "Tue-Sat 9-6",
+   "status": "ok"
+  },
+  {
+   "id": "addr",
+   "text": "88 Fulton St.",
+   "status": "ok"
+  },
+  {
+   "id": "phone",
+   "text": "(555) 013-7741",
+   "status": "ok"
+  }
+ ],
+ "dropped": [
+  "two chrome 3D barber poles",
+  "gold shield frame, ribbon, crossed scissors",
+  "calendar, pin and phone icons"
+ ],
+ "assumptions": [
+  "'& Sons' is drawn as two sons: ask how many there are, and draw that many poles"
+ ]
+}

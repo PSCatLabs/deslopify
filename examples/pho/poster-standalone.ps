@@ -1,0 +1,178 @@
+%!PS-Adobe-3.0
+%%Title: Pho Hanh menu
+%%DeslopTrim: 792 1224
+/DSBleed 0 def /DSLog false def 
+% poster.ps: layout helpers for deslopify posters. It has no style of its own:
+% no palette, no ornament, no default face. Those are the art direction's job.
+%
+% scripts/render.py inlines this file where a poster says
+%     (lib/deslop/poster.ps) run
+% and defines /DSBleed (points of bleed) and /DSLog (true: report the text).
+%
+% Set ALL text with say / sayr / sayc / fitsay / wrapsay / arcsay / arcsayb.
+% Each logs what it drew, where, in which face and size, so check.py can test
+% the real poster. A bare `show` is invisible to the checks, and fails them.
+
+/DSBleed where { pop } { /DSBleed 0 def } ifelse
+/DSLog where { pop } { /DSLog false def } ifelse
+/Track 0 def                                   % extra points between letters
+
+% W H poster -           begin a page of trim size W x H; (0,0) is the trim corner
+/poster { /PH exch def /PW exch def
+  DSBleed DSBleed translate /DSBase matrix currentmatrix def } bind def
+
+% r g b ground -         flood the page, bleed included
+/ground { gsave setrgbcolor DSBleed neg dup PW DSBleed 2 mul add PH DSBleed 2 mul add
+  rectfill grestore } bind def
+/ink { setrgbcolor } bind def
+
+% /New /Base face -      a copy of a font that reads UTF-8 (accents, dashes, quotes)
+/face { findfont dup length 1 add dict begin
+  { 1 index /FID ne { def } { pop pop } ifelse } forall
+  /PSCatUnicode true def currentdict end definefont pop } bind def
+% /New size setface -
+/setface { /DSSize exch def /DSFace exch def DSFace findfont DSSize scalefont setfont } bind def
+
+% ---- UTF-8: walk a string one character at a time -------------------------
+/ds-clen { dup 16#80 lt { pop 1 } { dup 16#E0 lt { pop 2 } { 16#F0 lt { 3 } { 4 } ifelse } ifelse } ifelse } bind def
+% (s) ds-split [(c) (c) ...]
+/ds-split { 6 dict begin /s exch def /i 0 def
+  [ { i s length ge { exit } if /n s i get ds-clen def s i n getinterval /i i n add def } loop ]
+  end } bind def
+
+% (s) tw w               width as it will be set, tracking included
+/tw { dup stringwidth pop exch ds-split length 1 sub 0 max Track mul add } bind def
+
+% - capheight h          height of a capital in the current face
+/capheight { gsave newpath 0 0 moveto (H) false charpath pathbbox grestore
+  exch pop 3 1 roll pop pop } bind def
+
+% ---- the log ---------------------------------------------------------------
+/ds-num { 100 mul round 100 div 20 string cvs print ( ) print } bind def
+/ds-esc { { dup 10 eq { pop 32 } if ( ) dup 0 4 -1 roll put print } forall } bind def
+/ds-pt { transform DSBase itransform } bind def          % x y -> trim coordinates
+/ds-log { % (s) x y w -   baseline start and width, in current user space
+  DSLog { 12 dict begin /w exch def /y exch def /x exch def /s exch def
+    /a DSSize 0.22 mul neg def /b DSSize 0.74 mul def
+    /xs [ x y a add ds-pt pop  x w add y a add ds-pt pop  x y b add ds-pt pop  x w add y b add ds-pt pop ] def
+    /ys [ x y a add ds-pt exch pop  x w add y a add ds-pt exch pop  x y b add ds-pt exch pop  x w add y b add ds-pt exch pop ] def
+    /lo { dup 0 get exch { 2 copy gt { exch } if pop } forall } def
+    /hi { dup 0 get exch { 2 copy lt { exch } if pop } forall } def
+    (DS-TEXT ) print xs lo ds-num ys lo ds-num xs hi ds-num ys hi ds-num
+    0 DSSize dtransform DSBase idtransform dup mul exch dup mul add sqrt ds-num
+    currentrgbcolor 3 -1 roll ds-num exch ds-num ds-num
+    DSFace 60 string cvs print ( |) print s ds-esc (\n) print
+  end } { pop pop pop pop } ifelse } bind def
+
+% ---- setting text ----------------------------------------------------------
+/ds-set { % (s) x y -    draw at x y with tracking
+  moveto Track 0 eq { show }
+  { ds-split { show Track 0 rmoveto } forall } ifelse } bind def
+/say { 3 copy 2 index tw ds-log ds-set } bind def                       % (s) x y
+/sayr { 2 index tw 3 -1 roll exch sub exch say } bind def               % (s) xright y
+/sayc { 2 index tw 2 div 3 -1 roll exch sub exch say } bind def         % (s) xcentre y
+
+% (s) /Face w fitsize size      the size at which s is exactly w wide (Track scaled in ems: DSTrackEm)
+/DSTrackEm 0 def
+/fitsize { 6 dict begin /w exch def /f exch def /s exch def
+  f findfont 100 scalefont setfont
+  w s stringwidth pop 100 div s ds-split length 1 sub 0 max DSTrackEm mul add div end } bind def
+% (s) /Face x y w fitsay size   set s from x to x+w exactly; leaves the size
+/fitsay { 8 dict begin /w exch def /y exch def /x exch def /f exch def /s exch def
+  /z s f w fitsize def  /Track DSTrackEm z mul def
+  f z setface s x y say z f end 1 index setface } bind def
+
+% (s) x y w leading wrapsay y'  ragged-right text in a measure; y' = next baseline
+/wrapsay { 14 dict begin /ld exch def /w exch def /y exch def /x exch def /s exch def
+  /line () def
+  /cat { 2 copy length exch length add string dup 0 5 index putinterval
+         dup 4 index length 4 index putinterval 3 1 roll pop pop } def
+  { s length 0 eq { exit } if
+    s ( ) search { /wd exch def pop /s exch def } { /wd exch def /s () def } ifelse
+    /try line length 0 eq { wd } { line ( ) cat wd cat } ifelse def
+    try tw w gt line length 0 gt and
+      { line x y say /y y ld sub def /line wd def } { /line try def } ifelse } loop
+  line length 0 gt { line x y say /y y ld sub def } if y end } bind def
+
+% (s) cx cy r mid arcsay -      along the top of a circle, reading clockwise, centred on angle mid
+/ds-arc { % (s) cx cy r mid dir
+  14 dict begin /dir exch def /mid exch def /r exch def /cy exch def /cx exch def /s exch def
+  /wt s tw def /a mid wt 2 div r div 57.29578 mul dir mul add def
+  DSLog { gsave cx cy translate mid dir 90 mul sub rotate
+    s wt 2 div neg r dir mul wt ds-log grestore } if
+  s ds-split { /c exch def /cw c stringwidth pop def
+    /h cw 2 div r div 57.29578 mul dir mul def /a a h sub def
+    gsave cx cy translate a rotate r 0 translate dir -90 mul rotate cw 2 div neg 0 moveto c show grestore
+    /a a h sub Track r div 57.29578 mul dir mul sub def } forall end } bind def
+/arcsay { 1 ds-arc } bind def
+/arcsayb { -1 ds-arc } bind def                 % along the bottom, reading left to right
+
+% cx cy r disc - / cx cy r halfdisc - (flat side down)
+/disc { newpath 0 360 arc closepath fill } bind def
+/halfdisc { newpath 0 180 arc closepath fill } bind def
+
+% IDEA: the one fact nobody else on the street can claim is the broth. So the
+% bowl is the poster, and the broth is drawn as 18 rings, one for every hour.
+% Porcelain blue on white, because that is what the bowl is made of.
+792 1224 poster
+/Bold /Palatino-Bold face  /Rom /Palatino-Roman face  /Ital /Palatino-Italic face
+/porc { 0.955 0.970 0.965 } def   /blue { 0.075 0.180 0.480 } def
+/pale { 0.40 0.51 0.75 } def      /herb { 0.40 0.62 0.20 } def
+/beef { 0.86 0.36 0.36 } def
+/M 56 def
+porc ground
+
+% ---- the bowl, from above, running off the top right corner -----------------
+/bx 500 def /by 922 def
+blue ink bx by 420 disc   porc ink bx by 411 disc
+% the painted rim: a scalloped lotus border
+blue ink 1.6 setlinewidth
+0 1 47 { gsave bx by translate 7.5 mul rotate
+  newpath 356 0 25 -70 70 arc stroke newpath 362 0 11 -80 80 arc stroke
+  newpath 400 0 2.6 0 360 arc fill grestore } for
+2.2 setlinewidth newpath bx by 350 0 360 arc stroke
+% the broth: eighteen hours, eighteen rings
+blue ink bx by 338 disc
+pale ink 1.5 setlinewidth
+1 1 18 { 18 mul 6 add newpath bx by 3 2 roll 0 360 arc stroke } for
+% noodles: one bundle, combed, folded over itself
+gsave newpath bx by 330 0 360 arc clip
+  0 1 8 { /k exch def /o k 11 mul def
+    newpath bx 400 sub by 120 sub o add moveto
+    bx 150 sub by 190 add o add  bx 60 add by 210 sub o add  bx 420 add by 110 add o add curveto
+    blue ink 13 setlinewidth stroke
+    newpath bx 400 sub by 120 sub o add moveto
+    bx 150 sub by 190 add o add  bx 60 add by 210 sub o add  bx 420 add by 110 add o add curveto
+    porc ink 7 setlinewidth stroke } for
+grestore
+% rare beef: three thin slices, uneven, with a rim of fat and a little marbling
+/slab { newpath -66 2 moveto -62 34 -22 48 14 38 curveto 48 34 74 12 62 -12 curveto
+  54 -36 22 -30 -6 -36 curveto -38 -40 -70 -26 -66 2 curveto closepath } def
+/slice { gsave translate rotate
+  slab beef ink fill  gsave slab clip porc ink 13 setlinewidth
+    newpath -72 0 moveto -66 40 -22 54 16 44 curveto stroke
+    3.5 setlinewidth newpath -40 -6 moveto -20 8 6 2 24 12 curveto stroke
+    newpath -14 -22 moveto 6 -12 26 -18 46 -4 curveto stroke
+    newpath -44 -22 moveto -36 -18 -30 -20 -24 -16 curveto stroke grestore
+  grestore } def
+18 bx 175 sub by 128 add slice   -14 bx 62 sub by 160 add slice   52 bx 126 sub by 34 add slice
+% scallion rings
+/ring { gsave translate herb ink 6 setlinewidth newpath 0 0 10 0 360 arc stroke grestore } def
+[ [70 -150] [112 -128] [98 -186] [-30 -170] [150 150] [186 120] [-210 -110] [30 120] [196 -70] [-120 -200] ]
+{ aload pop by add exch bx add exch ring } forall
+
+% ---- name -------------------------------------------------------------------
+blue ink
+/Bold 126 setface (Phở Hạnh) M 6 sub 396 say
+/Ital 26 setface (Broth simmered 18 hours) M 342 say
+/Ital 26 setface (Family owned since 1994) PW M sub 342 sayr
+
+% ---- menu -------------------------------------------------------------------
+/row { /yy exch def /xx exch def /pr exch def /nm exch def
+  blue ink 1.2 setlinewidth newpath xx yy 42 add moveto 324 0 rlineto stroke
+  /Rom 35 setface nm xx yy say /Bold 35 setface pr xx 324 add yy sayr } def
+(Phở Tái)  ($14) M 262 row        (Bún Chả)       ($15) 412 262 row
+(Phở Chín) ($14) M 200 row        (Bánh Mì)       ($9)  412 200 row
+(Phở Gà)   ($13) M 138 row        (Cà Phê Sữa Đá) ($5)  412 138 row
+/Rom 24 setface (27 Alder Street) M 58 say (Closed Mondays) PW M sub 58 sayr
+showpage

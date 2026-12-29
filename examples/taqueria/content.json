@@ -1,0 +1,79 @@
+{
+ "business": "Taqueria La Paloma",
+ "kind": "taqueria",
+ "trim": [
+  792,
+  1224
+ ],
+ "message": "Taco Tuesday: $2.50 tacos",
+ "facts": [
+  {
+   "id": "name",
+   "text": "Taqueria La Paloma",
+   "status": "ok"
+  },
+  {
+   "id": "event",
+   "text": "Taco Tuesday",
+   "status": "ok"
+  },
+  {
+   "id": "offer",
+   "text": "$2.50 street tacos all day",
+   "set_as": [
+    "$2.50",
+    "street tacos all day"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "f1",
+   "text": "Al Pastor",
+   "status": "ok"
+  },
+  {
+   "id": "f2",
+   "text": "Carnitas",
+   "status": "ok"
+  },
+  {
+   "id": "f3",
+   "text": "Asada",
+   "status": "ok"
+  },
+  {
+   "id": "f4",
+   "text": "Pollo",
+   "status": "ok"
+  },
+  {
+   "id": "drinks",
+   "text": "$5 margaritas 4-7pm",
+   "set_as": [
+    "$5 margaritas",
+    "4-7pm"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "addr",
+   "text": "1482 Mission Road",
+   "status": "ok"
+  },
+  {
+   "id": "hours",
+   "text": "Open 11am-10pm",
+   "status": "ok"
+  },
+  {
+   "id": "phone",
+   "text": "(555) 014-2290",
+   "status": "ok"
+  }
+ ],
+ "dropped": [
+  "photoreal tacos and margarita (not this kitchen's food)",
+  "tile wall, lantern, serape",
+  "brush-stroke banners, tick marks, pin/clock/phone icons"
+ ]
+}

@@ -1,0 +1,55 @@
+%!PS-Adobe-3.0
+%%Title: Delgado & Sons Barbers
+%%DeslopTrim: 792 1224
+(lib/deslop/poster.ps) run
+% IDEA: every barber has a pole. Only this one is "& Sons". So: a family
+% portrait in poles, the father and the boys, standing on the shop's own name.
+% Prices are one size in one column, because no service outranks another.
+792 1224 poster
+/Cent /NewCenturySchlbk-Bold face  /CentI /NewCenturySchlbk-Italic face  /Text /NewCenturySchlbk-Roman face
+/stock { 0.965 0.950 0.910 } def  /blk { 0.09 0.09 0.10 } def
+/red { 0.78 0.10 0.13 } def       /navy { 0.10 0.20 0.44 } def
+/M 56 def /R PW M sub def
+stock ground
+
+% ---- the family -------------------------------------------------------------
+/pole { % x width height        stands on y = 0
+  12 dict begin /h exch def /w exch def /x exch def
+  /cap w 2 div def /bh w 0.30 mul def /top h cap sub bh sub def
+  gsave x bh w top bh sub rectclip
+    1 1 1 setrgbcolor x bh w top bh sub rectfill
+    /p w 1.36 mul def /t p 0.27 mul def
+    -2 1 h p div 2 add cvi { p mul bh add /y0 exch def
+      red ink  newpath x y0 moveto x w add y0 w 0.72 mul add lineto 0 t rlineto x y0 t add lineto closepath fill
+      navy ink newpath x y0 p 2 div add moveto x w add y0 p 2 div add w 0.72 mul add lineto 0 t rlineto
+        x y0 p 2 div add t add lineto closepath fill } for
+  grestore
+  blk ink
+  x 5 sub 0 w 10 add bh rectfill                                % base
+  x 5 sub top w 10 add w 0.13 mul rectfill                      % collar
+  newpath x w 2 div add top w 0.13 mul add w 2 div 0 180 arc closepath fill   % dome
+  4 setlinewidth newpath x bh moveto 0 top bh sub rlineto x w add bh moveto 0 top bh sub rlineto stroke
+  end } def
+gsave 0 618 translate
+  M 5 add 150 530 pole   M 195 add 118 372 pole   M 351 add 92 270 pole
+grestore
+blk ink M 606 R M sub 12 rectfill
+
+% ---- the invitation, in the space the boys leave ----------------------------
+red ink /CentI 74 setface
+(Walk-ins) R 1066 sayr   (welcome) R 992 sayr
+
+% ---- name -------------------------------------------------------------------
+blk ink (Delgado & Sons) /Cent M 3 sub 506 R M sub 4 add fitsay pop
+/Track 12 def /Cent 30 setface (BARBERS) M 450 say /Track 0 def
+/Cent 30 setface (Tue–Sat 9–6) R 450 sayr
+
+% ---- prices -----------------------------------------------------------------
+/row { /yy exch def /pr exch def /sv exch def
+  blk ink M yy 45 add R M sub 1.5 rectfill
+  /Text 41 setface sv M yy say /Cent 41 setface pr R yy sayr } def
+(Haircut) ($30) 366 row   (Beard Trim) ($18) 304 row
+(Hot Towel Shave) ($35) 242 row   (Kids Cut) ($20) 180 row
+blk ink M 154 R M sub 1.5 rectfill
+/Cent 27 setface (88 Fulton St.) M 66 say   (\(555\) 013-7741) R 66 sayr
+showpage

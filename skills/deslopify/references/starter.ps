@@ -1,0 +1,21 @@
+%!PS-Adobe-3.0
+%%Title: <business>, <what it is for>
+%%DeslopTrim: 792 1224
+(lib/deslop/poster.ps) run
+% IDEA: <one sentence. Cover the name: could the shop next door use it?>
+792 1224 poster                          % 0,0 is the trim corner; PW and PH are its size
+/Head /Palatino-Bold face  /Body /Palatino-Roman face
+/paper { 0.96 0.95 0.92 } def   /blk { 0.10 0.10 0.12 } def   /spot { 0.75 0.15 0.20 } def
+/M 56 def                                % the margin; hang everything on it
+paper ground
+
+% ---- the picture: the biggest thing on the page --------------------------------
+spot ink 396 860 250 disc
+
+% ---- type ------------------------------------------------------------------------
+blk ink
+(Headline) /Head M 420 PW M 2 mul sub fitsay pop     % exactly the measure; leaves its size
+/Body 34 setface (An item) M 300 say                 % left
+/Head 34 setface ($12) PW M sub 300 sayr             % right
+/Body 26 setface (An address) 396 80 sayc            % centred
+showpage

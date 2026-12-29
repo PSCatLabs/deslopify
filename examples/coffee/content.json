@@ -1,0 +1,97 @@
+{
+ "business": "Corner Lantern Coffee",
+ "kind": "coffee shop",
+ "trim": [
+  792,
+  1224
+ ],
+ "message": "Fall menu is here",
+ "facts": [
+  {
+   "id": "name",
+   "text": "Corner Lantern Coffee",
+   "status": "ok"
+  },
+  {
+   "id": "head",
+   "text": "Fall menu is here!",
+   "status": "ok"
+  },
+  {
+   "id": "i1",
+   "text": "Maple Oat Latte",
+   "set_as": [
+    "Maple",
+    "Oat Latte"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "p1",
+   "text": "$6",
+   "status": "ok"
+  },
+  {
+   "id": "i2",
+   "text": "Pumpkin Cold Brew",
+   "set_as": [
+    "Pumpkin",
+    "Cold Brew"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "p2",
+   "text": "$5.50",
+   "status": "ok"
+  },
+  {
+   "id": "i3",
+   "text": "Apple Cider",
+   "set_as": [
+    "Apple",
+    "Cider"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "p3",
+   "text": "$4.50",
+   "status": "ok"
+  },
+  {
+   "id": "i4",
+   "text": "Cardamom Bun",
+   "set_as": [
+    "Cardamom",
+    "Bun"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "p4",
+   "text": "$4",
+   "status": "ok"
+  },
+  {
+   "id": "offer",
+   "text": "Buy 9 drinks, get the 10th free",
+   "status": "ok"
+  },
+  {
+   "id": "addr",
+   "text": "310 Birch Ave",
+   "status": "ok"
+  },
+  {
+   "id": "hours",
+   "text": "Open 7am to 4pm every day",
+   "status": "ok"
+  }
+ ],
+ "dropped": [
+  "photoreal drinks and bun",
+  "maple leaves, plaid blanket, candle",
+  "brush banner, cup icon, tick marks, pin and clock icons"
+ ]
+}

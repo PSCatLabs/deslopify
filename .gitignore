@@ -1,0 +1,6 @@
+# private planning notes: never publish
+chat.txt
+.DS_Store
+__pycache__/
+*.log
+.claude/

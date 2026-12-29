@@ -1,0 +1,103 @@
+{
+ "business": "Phở Hạnh",
+ "kind": "Vietnamese restaurant",
+ "trim": [
+  792,
+  1224
+ ],
+ "message": "Broth simmered 18 hours",
+ "facts": [
+  {
+   "id": "name",
+   "text": "Phở Hạnh",
+   "status": "confirm",
+   "note": "the owner typed 'Pho Hanh'; the tone marks here and on the dishes came from the image model"
+  },
+  {
+   "id": "broth",
+   "text": "Broth simmered 18 hours",
+   "status": "ok"
+  },
+  {
+   "id": "since",
+   "text": "Family owned since 1994",
+   "status": "ok"
+  },
+  {
+   "id": "d1",
+   "text": "Phở Tái",
+   "status": "ok"
+  },
+  {
+   "id": "p1",
+   "text": "$14",
+   "status": "ok"
+  },
+  {
+   "id": "d2",
+   "text": "Phở Chín",
+   "status": "ok"
+  },
+  {
+   "id": "p2",
+   "text": "$14",
+   "status": "ok"
+  },
+  {
+   "id": "d3",
+   "text": "Phở Gà",
+   "status": "ok"
+  },
+  {
+   "id": "p3",
+   "text": "$13",
+   "status": "ok"
+  },
+  {
+   "id": "d4",
+   "text": "Bún Chả",
+   "status": "ok"
+  },
+  {
+   "id": "p4",
+   "text": "$15",
+   "status": "ok"
+  },
+  {
+   "id": "d5",
+   "text": "Bánh Mì",
+   "status": "ok"
+  },
+  {
+   "id": "p5",
+   "text": "$9",
+   "status": "ok"
+  },
+  {
+   "id": "d6",
+   "text": "Cà Phê Sữa Đá",
+   "status": "ok"
+  },
+  {
+   "id": "p6",
+   "text": "$5",
+   "status": "ok"
+  },
+  {
+   "id": "addr",
+   "text": "27 Alder Street",
+   "status": "ok"
+  },
+  {
+   "id": "closed",
+   "text": "Closed Mondays",
+   "status": "ok"
+  }
+ ],
+ "dropped": [
+  "six dish descriptions the image model invented (it told customers the banh mi has 'savory pork, pickled veggies'; nobody said so, and allergens matter)",
+  "photoreal dishes",
+  "lanterns, lotus, pagoda",
+  "price brush-blobs, calendar and pin icons"
+ ]
+}

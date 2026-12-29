@@ -1,0 +1,55 @@
+%!PS-Adobe-3.0
+%%Title: Taqueria La Paloma, Taco Tuesday
+%%DeslopTrim: 792 1224
+(lib/deslop/poster.ps) run
+% IDEA: the list is the picture. Four fillings are four nested arches, and
+% together they are one enormous taco, in the manner of the Mexico 68 graphics.
+% The margarita is the same half-disc, turned over.
+792 1224 poster
+/Demi /AvantGarde-Demi face
+/rosa  { 0.89 0.07 0.42 } def   /oro   { 1.00 0.74 0.10 } def
+/crema { 0.99 0.95 0.87 } def   /vino  { 0.27 0.03 0.16 } def
+/M 56 def
+rosa ground
+
+% ---- the taco ---------------------------------------------------------------
+/cx 396 def /cy 548 def
+[ [470 {oro}] [456 {vino}] [396 {crema}] [382 {rosa}] [326 {oro}] [312 {vino}] [256 {crema}] [242 {rosa}] [186 {oro}] ]
+{ aload pop exec ink /r exch def cx cy r halfdisc } forall
+/lab { /rr exch def /s exch def /Demi 34 setface /Track 5 def s cx cy rr 90 arcsay /Track 0 def } def
+crema ink (AL PASTOR) 415 lab
+crema ink (CARNITAS) 342 lab
+crema ink (ASADA) 272 lab
+crema ink (POLLO) 202 lab
+vino ink
+/Demi 98 setface ($2.50) cx cy 62 add sayc
+/Demi 28 setface (street tacos all day) cx cy 22 add sayc
+
+% ---- headline ---------------------------------------------------------------
+crema ink
+(Taco Tuesday) /Demi M 5 sub 436 PW M 2 mul sub 8 add fitsay pop
+
+% ---- name, with a dove cut from the same half-discs -------------------------
+gsave M 1118 translate 0.92 dup scale crema ink
+  newpath 0 24 moveto 10 6 26 -4 42 -2 curveto 58 0 66 12 66 26 curveto          % tail, belly, breast
+  82 29 lineto 68 36 lineto 64 45 51 45 47 35 curveto                            % beak, head
+  44 24 34 20 24 20 curveto 16 20 8 22 0 24 curveto closepath fill
+  newpath 20 25 moveto 12 42 16 60 32 72 curveto 34 56 46 48 45 36 curveto
+  41 28 32 24 20 25 curveto closepath fill                                       % wing
+grestore
+crema ink /Demi 38 setface (Taqueria La Paloma) M 86 add 1122 say
+
+% ---- the margarita: the half-disc turned over -------------------------------
+gsave 612 342 translate
+  crema ink newpath 0 0 124 180 360 arc closepath fill
+  oro ink newpath 0 -14 104 180 360 arc closepath fill
+  crema ink -6 -400 12 280 rectfill
+grestore
+crema ink /Demi 60 setface ($5 margaritas) M 3 sub 300 say
+crema ink /Demi 60 setface (4–7pm) M 3 sub 236 say
+
+crema ink /Demi 25 setface
+(1482 Mission Road) M 128 say
+(Open 11am–10pm) M 96 say
+(\(555\) 014-2290) M 64 say
+showpage

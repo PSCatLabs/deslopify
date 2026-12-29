@@ -68,6 +68,12 @@
 /sayr { 2 index tw 3 -1 roll exch sub exch say } bind def               % (s) xright y
 /sayc { 2 index tw 2 div 3 -1 roll exch sub exch say } bind def         % (s) xcentre y
 
+% (s) x y sayi           like say, but the INK of the first letter starts at x, so that a
+%                        big T and a small 1 line up on one margin
+/sayi { 3 -1 roll dup 4 1 roll gsave newpath 0 0 moveto dup length 0 gt
+    { ds-split 0 get } if false charpath pathbbox grestore pop pop pop
+  3 -1 roll exch sub exch say } bind def
+
 % (s) /Face w fitsize size      the size at which s is exactly w wide (Track scaled in ems: DSTrackEm)
 /DSTrackEm 0 def
 /fitsize { 6 dict begin /w exch def /f exch def /s exch def

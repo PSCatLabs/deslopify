@@ -1,0 +1,31 @@
+%!PS-Adobe-3.0
+%%Title: The anatomy of a slop poster
+% pscat --page 1180x760 --dpi 144 --png ../media/anatomy.png anatomy.ps
+/uni { findfont dup length 1 add dict copy dup /PSCatUnicode true put definefont pop } def
+/B /Helvetica-Narrow-Bold uni  /T /NewCenturySchlbk-Roman uni
+/spot { 0.89 0.07 0.42 setrgbcolor } def  /blk { 0.09 0.09 0.11 setrgbcolor } def
+0.968 0.972 0.972 setrgbcolor clippath fill
+/k 680 1312 div def  /ox 40 def  /oy 40 def
+gsave ox oy translate 1199 k mul 1312 k mul scale /DeviceRGB setcolorspace
+<< /ImageType 1 /Width 1199 /Height 1312 /BitsPerComponent 8 /Decode [0 1 0 1 0 1] /Interpolate true
+   /ImageMatrix [1199 0 0 -1312 0 1312] /DataSource (img/anatomy.jpg) (r) file /DCTDecode filter >> image grestore
+% pixel in the picture, number, heading, what it is
+/ty 678 def
+/note { /l2 exch def /hd exch def /n exch def /yy exch def /xx exch def
+  /cx xx k mul ox add def /cy 1312 yy sub k mul oy add def
+  1 setgray newpath cx cy 18 0 360 arc fill  spot newpath cx cy 15.5 0 360 arc fill
+  1 setgray /B findfont 20 scalefont setfont cx n stringwidth pop 2 div sub cy 7 sub moveto n show
+  spot newpath 715 ty 6 add 15.5 0 360 arc fill
+  1 setgray 715 n stringwidth pop 2 div sub ty 1 sub moveto n show
+  blk /B findfont 25 scalefont setfont 745 ty moveto hd show
+  /T findfont 17.5 scalefont setfont 745 ty 25 sub moveto l2 show
+  /ty ty 86 sub def } def
+560 990 (1) (Food nobody cooked) (These are not this kitchen’s tacos.) note
+90 330 (2) (The brush banner) (Hides that the headline isn’t strong enough.) note
+1085 330 (3) (Tick marks) (Excitement, drawn on. Count them: nine sets.) note
+455 62 (4) (An emblem on top) (A dove that does no work.) note
+1115 110 (5) (National props) (Tile, lantern, serape: a theme, not a place.) note
+42 560 (6) (Too many voices) (Brush, slab, serif, script and italic.) note
+800 668 (7) (A badge over the product) (The offer hides the glass it is selling.) note
+68 1190 (8) (Icons for the obvious) (People know what an address is.) note
+showpage

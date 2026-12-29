@@ -5,7 +5,7 @@ import json, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-S, EX = ROOT / "skills/deslopify/scripts", ROOT / "examples"
+S, EX = ROOT / "plugin/skills/deslopify/scripts", ROOT / "examples"
 
 def run(poster, edit=None, spec=None):
     """-> (exit code, output) of render + check on an edited copy"""
@@ -27,9 +27,9 @@ def run(poster, edit=None, spec=None):
 CASES = [  # name, poster, edits, words the failure must contain
     ("wrong price", "barber", [("($30)", "($39)")], "not on the poster"),
     ("invented text", "coffee", [("showpage", "/Light 23 setface (Est. 1987) 396 100 sayc showpage")], "invented"),
-    ("missing phone", "taqueria", [("(\\(555\\) 014-2290) M 64 say", "")], "not on the poster"),
-    ("small type", "pho", [("/Rom 24 setface", "/Rom 11 setface")], "too small"),
-    ("low contrast", "taqueria", [("crema ink /Demi 25 setface", "oro ink /Demi 25 setface")], "contrast"),
+    ("missing phone", "taqueria", [("(\\(555\\) 014-2290) M 64 sayi", "")], "not on the poster"),
+    ("small type", "pho", [("/Rom 31 setface", "/Rom 11 setface")], "too small"),
+    ("low contrast", "taqueria", [("crema ink /Demi 60 setface", "oro ink /Demi 60 setface")], "contrast"),
     ("off the edge", "barber", [("(88 Fulton St.) M 66 say", "(88 Fulton St.) 8 66 say")], "safe area"),
     ("bare show", "pho", [("showpage", "100 100 moveto (hi) show showpage")], "bare show"),
     ("too many faces", "barber", [("/Cent 27 setface", "/X /Courier-Bold face /X 27 setface")], "faces"),

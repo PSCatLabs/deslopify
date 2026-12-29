@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "deslopify",
+  "version": "0.1.0",
+  "description": "Turns an AI-slop poster, menu or sign into a professional, print-ready design for that particular business, written as a PSCat PostScript program, checked by scripts and reviewed blind by independent critics.",
+  "author": { "name": "Jerome Banks", "url": "https://github.com/jeromebanks" },
+  "homepage": "https://pscatlabs.github.io/deslopify/",
+  "repository": "https://github.com/PSCatLabs/deslopify",
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["postscript", "design", "poster", "menu", "print"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "deslopify",
+        "shortDescription": "Redesign AI-slop posters and menus",
+        "developerName": "Jerome Banks",
+        "category": "Design",
+        "websiteURL": "https://github.com/PSCatLabs/deslopify",
+        "defaultPrompt": "Deslopify the poster in this image: keep the facts, find an idea that belongs to the business, and give me a print-ready PDF."
+      }
+    }
+  }
+}

@@ -72,6 +72,12 @@
 /sayr { 2 index tw 3 -1 roll exch sub exch say } bind def               % (s) xright y
 /sayc { 2 index tw 2 div 3 -1 roll exch sub exch say } bind def         % (s) xcentre y
 
+% (s) x y sayi           like say, but the INK of the first letter starts at x, so that a
+%                        big T and a small 1 line up on one margin
+/sayi { 3 -1 roll dup 4 1 roll gsave newpath 0 0 moveto dup length 0 gt
+    { ds-split 0 get } if false charpath pathbbox grestore pop pop pop
+  3 -1 roll exch sub exch say } bind def
+
 % (s) /Face w fitsize size      the size at which s is exactly w wide (Track scaled in ems: DSTrackEm)
 /DSTrackEm 0 def
 /fitsize { 6 dict begin /w exch def /f exch def /s exch def
@@ -118,47 +124,56 @@
 /Demi /AvantGarde-Demi face
 /rosa  { 0.89 0.07 0.42 } def   /oro   { 1.00 0.74 0.10 } def
 /crema { 0.99 0.95 0.87 } def   /vino  { 0.27 0.03 0.16 } def
+/lima  { 0.60 0.78 0.22 } def                                   % one green, for one lime
 /M 56 def
 rosa ground
 
 % ---- the taco ---------------------------------------------------------------
 /cx 396 def /cy 548 def
-[ [470 {oro}] [456 {vino}] [396 {crema}] [382 {rosa}] [326 {oro}] [312 {vino}] [256 {crema}] [242 {rosa}] [186 {oro}] ]
+[ [500 {oro}] [480 {vino}] [420 {crema}] [405 {rosa}] [345 {oro}] [328 {vino}] [270 {crema}] [255 {rosa}] [207 {oro}] ]
 { aload pop exec ink /r exch def cx cy r halfdisc } forall
-/lab { /rr exch def /s exch def /Demi 34 setface /Track 5 def s cx cy rr 90 arcsay /Track 0 def } def
-crema ink (AL PASTOR) 415 lab
-crema ink (CARNITAS) 342 lab
-crema ink (ASADA) 272 lab
-crema ink (POLLO) 202 lab
+% toasted spots: the one mark that says tortilla
+0.93 0.56 0.05 ink
+[ [-183 14 8 20] [-176 52 6 70] [-150 104 9 50] [-40 190 7 10] [38 193 9 -5] [148 108 8 -50] [178 46 9 -70] [186 12 5 0] ]
+{ aload pop gsave 4 2 roll cy add exch cx add exch translate rotate 1.5 1 scale newpath 0 exch 0 exch 0 360 arc fill grestore } forall
+/lab { /rr exch def /s exch def /Demi 36 setface /Track 5 def s cx cy rr 90 arcsay /Track 0 def } def
+crema ink (AL PASTOR) 437 lab
+crema ink (CARNITAS) 362 lab
+crema ink (ASADA) 286 lab
+crema ink (POLLO) 219 lab
 vino ink
-/Demi 98 setface ($2.50) cx cy 62 add sayc
-/Demi 28 setface (street tacos all day) cx cy 22 add sayc
+/Demi 90 setface ($2.50) cx cy 90 add sayc
+/Demi 37 setface (street tacos) cx cy 51 add sayc   (all day) cx cy 16 add sayc
 
 % ---- headline ---------------------------------------------------------------
 crema ink
-(Taco Tuesday) /Demi M 5 sub 436 PW M 2 mul sub 8 add fitsay pop
+(Taco Tuesday) /Demi M 2 sub 436 PW M 2 mul sub 4 add fitsay pop
 
 % ---- name, with a dove cut from the same half-discs -------------------------
-gsave M 1118 translate 0.92 dup scale crema ink
+gsave M 1102 translate 1.06 dup scale crema ink
   newpath 0 24 moveto 10 6 26 -4 42 -2 curveto 58 0 66 12 66 26 curveto          % tail, belly, breast
   82 29 lineto 68 36 lineto 64 45 51 45 47 35 curveto                            % beak, head
   44 24 34 20 24 20 curveto 16 20 8 22 0 24 curveto closepath fill
   newpath 20 25 moveto 12 42 16 60 32 72 curveto 34 56 46 48 45 36 curveto
   41 28 32 24 20 25 curveto closepath fill                                       % wing
 grestore
-crema ink /Demi 38 setface (Taqueria La Paloma) M 86 add 1122 say
+crema ink (Taqueria La Paloma) /Demi M 100 add 1102 PW M 2 mul sub 100 sub fitsay pop
 
-% ---- the margarita: the half-disc turned over -------------------------------
-gsave 612 342 translate
-  crema ink newpath 0 0 124 180 360 arc closepath fill
-  oro ink newpath 0 -14 104 180 360 arc closepath fill
-  crema ink -6 -400 12 280 rectfill
+% ---- the margarita: the same half-disc turned over, twice --------------------
+gsave 612 330 translate
+  crema ink  gsave newpath -124 0 moveto -124 -62 -76 -84 -50 -92 curveto
+    -50 -130 -28 -146 0 -146 curveto 28 -146 50 -130 50 -92 curveto 76 -84 124 -62 124 0 curveto closepath fill grestore
+  oro ink newpath -108 -16 moveto -102 -56 -66 -70 -36 -80 curveto
+    -36 -118 -20 -131 0 -131 curveto 20 -131 36 -118 36 -80 curveto 66 -70 102 -56 108 -16 curveto closepath fill
+  crema ink -6 -258 12 118 rectfill
+  newpath -62 -266 moveto -40 -250 -14 -250 0 -244 curveto 14 -250 40 -250 62 -266 curveto closepath fill
+  gsave -92 12 translate crema ink 0 0 36 disc lima ink 0 0 29 disc               % lime wheel on the rim
+    crema ink 4 setlinewidth 0 1 3 { 45 mul gsave rotate newpath -29 0 moveto 29 0 lineto stroke grestore } for grestore
 grestore
-crema ink /Demi 60 setface ($5 margaritas) M 3 sub 300 say
-crema ink /Demi 60 setface (4–7pm) M 3 sub 236 say
-
-crema ink /Demi 25 setface
-(1482 Mission Road) M 128 say
-(Open 11am–10pm) M 96 say
-(\(555\) 014-2290) M 64 say
+crema ink /Demi 60 setface ($5 margaritas) M 296 sayi
+(4–7pm) M 232 sayi
+/Demi 30 setface
+(1482 Mission Road) M 138 sayi
+(Open 11am–10pm) M 101 sayi
+(\(555\) 014-2290) M 64 sayi
 showpage

@@ -75,7 +75,7 @@ same poster. A tasteful template repeated is the same fault.
 
 `poster.ps`, starting from [references/starter.ps](references/starter.ps). It loads
 `lib/poster.ps`, whose header documents every helper (`say`, `sayr`, `sayc`,
-`fitsay`, `wrapsay`, `arcsay`, `face`, `ground`, `ink`, ...). Rules:
+`sayi`, `fitsay`, `wrapsay`, `arcsay`, `face`, `ground`, `ink`, ...). Rules:
 
 - State the idea in a comment at the top. If a mark on the page does not serve it, cut the mark.
 - Set all text with the helpers. A bare `show` is invisible to the checks, so it fails them.
@@ -114,10 +114,12 @@ You made it, so you cannot judge it. Follow
    - from Codex: `claude -p` with the image paths, or a fresh `codex exec` if that is all there is.
    Two reviewers are better than one. Run them, and separate posters, in parallel.
 3. **Check the control.** A reviewer who would SHIP the slop is thrown out.
-4. Fix every BLOCKER and FIX. Take a TASTE note only if you agree. If the critic says
+4. **An empty review is not a pass.** `codex exec` can print a usage-limit error and leave an
+   empty file. Read what came back; if there is no verdict, use another reviewer.
+5. Fix every BLOCKER and FIX. Take a TASTE note only if you agree. If the critic says
    the idea is "none", or ranks the redesign under the original, go back to step 2: do
    not polish a poster that has no idea.
-5. Run the gates again, then a **new** reviewer. Stop when a round has no BLOCKER and no
+6. Run the gates again, then a **new** reviewer. Stop when a round has no BLOCKER and no
    FIX, or after three rounds. After three, show the user what is still open. Do not
    call it finished.
 

@@ -72,6 +72,12 @@
 /sayr { 2 index tw 3 -1 roll exch sub exch say } bind def               % (s) xright y
 /sayc { 2 index tw 2 div 3 -1 roll exch sub exch say } bind def         % (s) xcentre y
 
+% (s) x y sayi           like say, but the INK of the first letter starts at x, so that a
+%                        big T and a small 1 line up on one margin
+/sayi { 3 -1 roll dup 4 1 roll gsave newpath 0 0 moveto dup length 0 gt
+    { ds-split 0 get } if false charpath pathbbox grestore pop pop pop
+  3 -1 roll exch sub exch say } bind def
+
 % (s) /Face w fitsize size      the size at which s is exactly w wide (Track scaled in ems: DSTrackEm)
 /DSTrackEm 0 def
 /fitsize { 6 dict begin /w exch def /f exch def /s exch def
@@ -114,45 +120,47 @@
 % IDEA: a lantern has four panes and the menu has four lines. The menu is the
 % light. Below it the offer is drawn, not described: ten cups, the tenth lit.
 792 1224 poster
-/Demi /Bookman-Demi face  /Ital /Bookman-LightItalic face  /Light /Bookman-Light face
+/Demi /Bookman-Demi face  /Ital /Bookman-LightItalic face
 /pine { 0.055 0.215 0.185 } def   /lit { 1.00 0.86 0.45 } def
 /milk { 0.97 0.94 0.85 } def      /leaf { 0.93 0.42 0.20 } def
 /M 56 def
 pine ground
 
 % ---- name -------------------------------------------------------------------
-milk ink /Demi 38 setface (Corner Lantern Coffee) 396 1130 sayc
+milk ink /Demi 45 setface (Corner Lantern Coffee) 396 1138 sayc
+(Fall menu is here!) /Demi M 2 sub 1044 PW M 2 mul sub 4 add fitsay pop
 
-% ---- the lantern ------------------------------------------------------------
-/lx 116 def /lw 560 def /ly 478 def /lh 440 def        % the glass
+% ---- the lantern: glass that narrows downward, iron above and below -----------
+/cx 396 def /yt 896 def /yb 452 def /ht yt yb sub def
+/wt 268 def /wb 226 def                                % half widths, top and bottom
+/half { yb sub ht div wt wb sub mul wb add } def       % y half -> half width there
+gsave 0 -84 translate
 milk ink
-gsave 7 setlinewidth newpath 396 1058 34 0 360 arc stroke grestore           % ring
-newpath 366 1022 60 14 rectfill
-newpath lx 34 sub ly lh add 14 add moveto                                    % roof
-  lx 60 add ly lh add 40 add  330 ly lh add 60 add 340 1022 curveto
-  452 1022 lineto
-  462 ly lh add 60 add  lx lw add 60 sub ly lh add 40 add  lx lw add 34 add ly lh add 14 add curveto
-closepath fill
-lx 14 sub ly 14 sub lw 28 add lh 28 add rectfill                             % frame
-lx 40 sub ly 44 sub lw 80 add 22 rectfill                                    % foot
-/gap 14 def /pw lw gap sub 2 div def /ph lh gap sub 2 div def
-/pane { % (line1) (line2) (price) col row
-  /rw exch def /cl exch def /pr exch def /l2 exch def /l1 exch def
-  /px lx cl pw gap add mul add def /py ly rw ph gap add mul add def
-  lit ink px py pw ph rectfill  pine ink
-  /Demi 35 setface l1 px 22 add py ph add 52 sub say  l2 px 22 add py ph add 92 sub say
-  /Light 62 setface pr px 20 add py 26 add say } def
-(Maple) (Oat Latte) ($6) 0 1 pane          (Pumpkin) (Cold Brew) ($5.50) 1 1 pane
-(Apple) (Cider) ($4.50) 0 0 pane           (Cardamom) (Bun) ($4) 1 0 pane
+gsave 10 setlinewidth newpath cx 1000 66 -20 200 arc stroke grestore          % carrying bail
+newpath cx 30 sub 1012 moveto cx 30 add 1012 lineto cx 44 add 990 lineto cx 44 sub 990 lineto closepath fill
+newpath cx 300 sub 910 moveto 0 9 rlineto                                                 % roof
+  cx 210 sub 936 cx 110 sub 950 cx 84 sub 990 curveto  cx 84 add 990 lineto
+  cx 110 add 950 cx 210 add 936 cx 300 add 919 curveto 0 -9 rlineto closepath fill
+newpath cx wb sub 8 sub 438 moveto cx wb add 8 add 438 lineto cx wb add 34 add 414 lineto cx wb sub 34 sub 414 lineto closepath fill
+newpath cx 300 sub 400 600 14 rectfill
+/gp 7 def /ym yt yb add 2 div def
+/pane { % (line1) (line2) (price) side(-1|1) ylow yhigh
+  /y1 exch def /y0 exch def /sd exch def /pr exch def /l2 exch def /l1 exch def
+  lit ink newpath cx sd gp mul add y0 moveto cx sd y0 half mul add y0 lineto
+    cx sd y1 half mul add y1 lineto cx sd gp mul add y1 lineto closepath fill
+  pine ink /px sd 0 lt { cx wb sub 15 add } { cx gp add 22 add } ifelse def
+  /Demi 34 setface l1 px y1 50 sub sayi  l2 px y1 90 sub sayi
+  /Demi 52 setface pr px y0 28 add sayi } def
+(Maple) (Oat Latte) ($6) -1 ym gp add yt pane     (Pumpkin) (Cold Brew) ($5.50) 1 ym gp add yt pane
+(Apple) (Cider) ($4.50) -1 yb ym gp sub pane      (Cardamom) (Bun) ($4) 1 yb ym gp sub pane
 
-% ---- headline ---------------------------------------------------------------
-milk ink (Fall menu is here!) /Demi M 3 sub 328 PW M 2 mul sub 4 add fitsay pop
+grestore
 
 % ---- the offer, counted out ---------------------------------------------------
 /cr 25 def /cs PW M 2 mul sub cr 2 mul sub 9 div def
 0 1 9 { /i exch def /ccx M cr add i cs mul add def
-  i 9 eq { leaf ink newpath ccx 246 cr 0 360 arc fill }
-         { milk ink 3 setlinewidth newpath ccx 246 cr 1.5 sub 0 360 arc stroke } ifelse } for
-milk ink (Buy 9 drinks, get the 10th free) /Ital M 158 PW M 2 mul sub fitsay pop
-/Light 23 setface (310 Birch Ave) M 66 say  (Open 7am to 4pm every day) PW M sub 66 sayr
+  i 9 eq { leaf ink newpath ccx 228 cr 0 360 arc fill }
+         { milk ink 3 setlinewidth newpath ccx 228 cr 1.5 sub 0 360 arc stroke } ifelse } for
+milk ink (Buy 9 drinks, get the 10th free) /Ital M 146 PW M 2 mul sub fitsay pop
+/Demi 26 setface (310 Birch Ave) M 64 sayi  (Open 7am to 4pm every day) PW M sub 64 sayr
 showpage

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deslopify: four shops, one poster, and how to fix it</title>
+<meta name="description" content="A skill for Claude Code and Codex that turns AI-slop posters into professional, print-ready ones that belong to the business. With before-and-after examples.">
+<meta property="og:title" content="deslopify">
+<meta property="og:description" content="Four shops asked an AI for a poster. They all got the same one. Here is how to fix it.">
+<meta property="og:image" content="https://pscatlabs.github.io/deslopify/media/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 24a14 14 0 0 1 28 0z' fill='%23e3126b'/></svg>">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#top">deslopify</a>
+  <nav aria-label="Page">
+    <a href="#before-after">Before and after</a>
+    <a href="#why">Why it happens</a>
+    <a href="#how">How it works</a>
+    <a href="#use">Use it</a>
+    <a href="https://github.com/PSCatLabs/deslopify">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <h1>Four shops asked an AI for a poster. They all got the same one.</h1>
+  <div class="row four" role="group" aria-label="The four original posters">
+    <img src="media/taqueria-before.jpg" width="1188" height="1300" alt="AI-made taqueria poster: dark ground, photoreal tacos, brush-stroke banner, icons along the bottom">
+    <img src="media/pho-before.jpg" width="975" height="1300" alt="AI-made pho menu: dark ground, photoreal dishes, brush-stroke banner, icons along the bottom">
+    <img src="media/coffee-before.jpg" width="1188" height="1300" alt="AI-made coffee shop flyer: dark ground, photoreal drinks, brush-stroke banner, icons along the bottom">
+    <img src="media/barber-before.jpg" width="1188" height="1300" alt="AI-made barbershop poster: black and gold, ribbon banner, icons along the bottom">
+  </div>
+  <p class="lede"><strong>deslopify</strong> is a skill for Claude Code and Codex. Give it a poster like these and it keeps the facts, throws away the rest, finds one idea that belongs to that business, and draws it again as a print-ready <a href="https://github.com/PSCatLabs/pscat">PSCat</a> program.</p>
+  <div class="row four after" role="group" aria-label="The four redesigned posters">
+    <img src="media/taqueria-after.jpg" width="971" height="1500" alt="Redesigned taqueria poster: pink, with four fillings as nested arches forming one taco">
+    <img src="media/pho-after.jpg" width="971" height="1500" alt="Redesigned pho menu: white and porcelain blue, with a large bowl of noodles">
+    <img src="media/coffee-after.jpg" width="971" height="1500" alt="Redesigned coffee flyer: green, with a lantern whose four lit panes are the menu">
+    <img src="media/barber-after.jpg" width="971" height="1500" alt="Redesigned barber poster: cream, with one tall barber pole and two shorter ones">
+  </div>
+  <p class="note">All four businesses are invented. The originals are the first, unedited result an image generator gave for a plain request like “make a poster for my taco restaurant”, plus the prices and address. The redesigns use the same facts.</p>
+</section>
+
+<section class="film">
+  <video controls preload="metadata" playsinline poster="media/problem-poster.jpg" width="1920" height="1080" aria-describedby="film1">
+    <source src="media/problem.mp4" type="video/mp4">
+  </video>
+  <p id="film1" class="note">27 seconds, silent. The four originals side by side, with the emblem, the banner and the icon row that all of them share marked in turn; then the four redesigns.</p>
+</section>
+
+<section id="before-after">
+  <h2>Before and after</h2>
+  <p class="intro">The test for a redesign is not whether it looks tasteful. It is this: cover the name, and ask if the shop next door could use it.</p>
+
+  <article class="pair">
+    <div class="shots"><img src="media/taqueria-before.jpg" width="1188" height="1300" loading="lazy" alt="Before: Taqueria La Paloma"><img src="media/taqueria-after.jpg" width="971" height="1500" loading="lazy" alt="After: Taqueria La Paloma"></div>
+    <div class="words">
+      <h3>Taqueria La Paloma</h3>
+      <p class="idea">Four fillings, so four layers of one enormous taco.</p>
+      <p>The list stopped being a list and became the picture. The margarita glass is the same half-circle turned over. The dove went from an ornament over the name to a mark beside it.</p>
+      <p><b>Gone:</b> tacos this kitchen never cooked, the tile, the lantern, the serape, nine sets of tick marks.</p>
+    </div>
+  </article>
+
+  <article class="pair">
+    <div class="shots"><img src="media/pho-before.jpg" width="975" height="1300" loading="lazy" alt="Before: Phở Hạnh"><img src="media/pho-after.jpg" width="971" height="1500" loading="lazy" alt="After: Phở Hạnh"></div>
+    <div class="words">
+      <h3>Phở Hạnh</h3>
+      <p class="idea">Eighteen hours of broth, so eighteen rings in the bowl.</p>
+      <p>The colour comes from the china. The menu is real type with real Vietnamese accents, in columns that line up.</p>
+      <p><b>Gone:</b> six dish descriptions the image model made up. It told customers the bánh mì has “savory pork, pickled veggies”. The owner never said so, and somebody may be allergic. English descriptions are a good idea. The owner has to write them.</p>
+      <p><b>Ask the owner:</b> are the accents right? They typed “Pho Hanh”.</p>
+    </div>
+  </article>
+
+  <article class="pair">
+    <div class="shots"><img src="media/coffee-before.jpg" width="1188" height="1300" loading="lazy" alt="Before: Corner Lantern Coffee"><img src="media/coffee-after.jpg" width="971" height="1500" loading="lazy" alt="After: Corner Lantern Coffee"></div>
+    <div class="words">
+      <h3>Corner Lantern Coffee</h3>
+      <p class="idea">A lantern has four panes. The menu has four lines.</p>
+      <p>Under it the loyalty offer is counted out: ten cups, the tenth one lit. It is the only orange thing on the page, because it is the only free one.</p>
+      <p><b>Gone:</b> the plaid blanket, the maple leaves, the brown light over everything.</p>
+    </div>
+  </article>
+
+  <article class="pair">
+    <div class="shots"><img src="media/barber-before.jpg" width="1188" height="1300" loading="lazy" alt="Before: Delgado and Sons Barbers"><img src="media/barber-after.jpg" width="971" height="1500" loading="lazy" alt="After: Delgado and Sons Barbers"></div>
+    <div class="words">
+      <h3>Delgado &amp; Sons Barbers</h3>
+      <p class="idea">Every barber has a pole. Only this one has sons.</p>
+      <p>A family portrait: one tall, two short. The prices are one size in one column.</p>
+      <p><b>Gone:</b> the gold frame, the ribbon, the crossed scissors, two chrome poles.</p>
+      <p><b>Ask the owner:</b> how many sons?</p>
+    </div>
+  </article>
+</section>
+
+<section id="why">
+  <h2>Why it happens</h2>
+  <img class="wide" src="media/anatomy.png" width="2360" height="1520" loading="lazy" alt="The taqueria original with eight numbered notes: food nobody cooked, the brush banner, tick marks, an emblem on top, national props, too many voices, a badge over the product, icons for the obvious">
+  <div class="cols">
+    <div>
+      <h3>Nobody decided anything</h3>
+      <p>“Make a poster for my taco restaurant” leaves everything open: the layout, the colour, the type, what comes first. Something has to choose, so the model does, and it makes much the same choices for everyone.</p>
+      <p>Critics often say the model returns an average of what it learned from. That may well be right, but we have not seen it shown for posters. The sameness you can check yourself, at the top of this page.</p>
+    </div>
+    <div>
+      <h3>It’s quick, and it’s nearly free</h3>
+      <p>Owners are not fools for doing this. A designer costs money and the specials changed on Tuesday. One San Francisco owner <a href="https://sfstandard.com/2026/07/22/ai-slop-sf-backlash/">told the SF Standard</a> that it came down to time and cost. Another only meant the pictures to be temporary.</p>
+    </div>
+    <div>
+      <h3>It costs more than it saves</h3>
+      <p>Customers notice. The same article describes a café that took its display down after a severe reaction. A print shop in it says AI art arrives in low resolution and breaks up when enlarged.</p>
+      <p>A lawyer <a href="https://fortune.com/2026/09/06/ai-food-slop-restaurant-ads-menus/">quoted by Fortune</a> adds that a picture can itself be a claim about the food, and that a label saying it is AI doesn’t undo it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <div class="film">
+    <video controls preload="metadata" playsinline poster="media/build-poster.jpg" width="1920" height="1080" aria-describedby="film2">
+      <source src="media/build.mp4" type="video/mp4">
+    </video>
+    <p id="film2" class="note">22 seconds, silent. Each fact on the taqueria’s list is crossed off as it takes its place on the poster.</p>
+  </div>
+  <div class="film">
+    <video controls preload="metadata" playsinline poster="media/workflow-poster.jpg" width="1920" height="1080" aria-describedby="film3">
+      <source src="media/workflow.mp4" type="video/mp4">
+    </video>
+    <p id="film3" class="note">38 seconds, silent. The six steps: write down the facts, find the idea, write the program, pass the gates, face the critics, hand it to the owner with questions.</p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>A script decides if it is correct</h3>
+      <p>The poster is a program, so it can be tested like one. The check fails if a price is wrong, a phone number is missing, a word appears that nobody supplied, the type is too small or too faint, text sits too near the edge, or a font was quietly swapped. We break the posters on purpose, eleven ways, to be sure it notices.</p>
+      <p>It caught us. Marigold lettering on that pink looked wonderful and measured 2.7 to 1. It needs 3.</p>
+    </div>
+    <div>
+      <h3>Someone else decides if it is good</h3>
+      <p>Whoever made it cannot judge it. So reviewers with no knowledge of the project get the redesign <em>and</em> the original under neutral names, and are asked what a working designer would refuse to print. A reviewer who would pass the original is thrown out.</p>
+      <p>There is no score out of 100. A number hides the reason.</p>
+    </div>
+  </div>
+
+  <div class="lost">
+    <img src="media/barber-round1.jpg" width="647" height="1000" loading="lazy" alt="Our first barber poster: a striped band down the left and service names in very different sizes">
+    <div>
+      <h3>Our first barber lost to the slop</h3>
+      <p>This was the first attempt. It passed every script. A blind reviewer ranked it <em>below the poster it was meant to replace</em>: the sizes were arbitrary (why is a kids’ cut twice as important as a shave?), and the stripe could belong to any barber in town.</p>
+      <p>The rule is that a poster with no idea is not polished, it is started again. The second attempt had the three poles, and in the third round both reviewers would have sent it to print.</p>
+      <p>Reviewers do disagree. The other one in that round put this version first. What they agreed on, every time, was which posters looked machine-made.</p>
+    </div>
+  </div>
+</section>
+
+<section id="use">
+  <h2>Use it</h2>
+  <div class="two">
+    <div>
+      <h3>In Claude Code</h3>
+<pre><code>/plugin marketplace add PSCatLabs/deslopify
+/plugin install deslopify@deslopify</code></pre>
+      <p>Then, with a picture in the folder:</p>
+<pre><code>/deslopify:deslopify restaurant-ad.png</code></pre>
+    </div>
+    <div>
+      <h3>In Codex</h3>
+<pre><code>codex plugin marketplace add PSCatLabs/deslopify
+codex plugin add deslopify@deslopify</code></pre>
+      <p>Start a new session and ask:</p>
+<pre><code>Deslopify restaurant-ad.png</code></pre>
+    </div>
+  </div>
+  <p>You also need <a href="https://github.com/PSCatLabs/pscat/releases">pscat 0.8.0 or later</a> (older ones garble accents and dashes; the skill checks), and Python 3 with Pillow.</p>
+
+  <h3>What you get back</h3>
+  <ul>
+    <li><b>A before-and-after picture</b>, to show the owner.</li>
+    <li><b>A vector PDF</b> with an eighth of an inch of bleed, sharp at any size.</li>
+    <li><b>The program</b>, a text file. When the price goes up, change <code>($14)</code> to <code>($15)</code> and render it again.</li>
+    <li><b>Questions for the owner</b>: everything smeared, doubtful or possibly invented in the original.</li>
+  </ul>
+
+  <h3>It helps if you have</h3>
+  <ul>
+    <li>A real photograph of the food, taken in the shop. A phone is fine.</li>
+    <li>The logo, and any colour already on the door.</li>
+    <li>The size, and where it will hang.</li>
+  </ul>
+
+  <h3>What it can’t do</h3>
+  <ul>
+    <li><b>Redraw photoreal food.</b> PSCat draws flat shapes and type. That is just as well, since the food in the original doesn’t exist.</li>
+    <li><b>Go straight to press.</b> The PDF is RGB with no crop marks. The print shop should convert it to CMYK and run a proof, above all for a strong pink.</li>
+    <li><b>Know the business.</b> It works from what is on the poster. Ten minutes with the owner will find a better idea than any model.</li>
+    <li><b>Replace a designer.</b> If the shop can afford one, that is the better answer.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Posters, diagram and films are PostScript programs, drawn with <a href="https://github.com/PSCatLabs/pscat">PSCat</a> and <a href="https://github.com/PSCatLabs/psanim">psanim</a>. Their source is <a href="https://github.com/PSCatLabs/deslopify">in the repository</a>. Yes, an AI wrote them. The difference is that somebody made it decide.</p>
+  <p>Set in TeX Gyre Heros Condensed and Schola. A <a href="https://pscatlabs.com">PSCatLabs</a> project.</p>
+</footer>
+</body>
+</html>

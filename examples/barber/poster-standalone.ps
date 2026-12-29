@@ -72,6 +72,12 @@
 /sayr { 2 index tw 3 -1 roll exch sub exch say } bind def               % (s) xright y
 /sayc { 2 index tw 2 div 3 -1 roll exch sub exch say } bind def         % (s) xcentre y
 
+% (s) x y sayi           like say, but the INK of the first letter starts at x, so that a
+%                        big T and a small 1 line up on one margin
+/sayi { 3 -1 roll dup 4 1 roll gsave newpath 0 0 moveto dup length 0 gt
+    { ds-split 0 get } if false charpath pathbbox grestore pop pop pop
+  3 -1 roll exch sub exch say } bind def
+
 % (s) /Face w fitsize size      the size at which s is exactly w wide (Track scaled in ems: DSTrackEm)
 /DSTrackEm 0 def
 /fitsize { 6 dict begin /w exch def /f exch def /s exch def
@@ -129,14 +135,14 @@ stock ground
     1 1 1 setrgbcolor x bh w top bh sub rectfill
     /p w 1.36 mul def /t p 0.27 mul def
     -2 1 h p div 2 add cvi { p mul bh add /y0 exch def
-      red ink  newpath x y0 moveto x w add y0 w 0.72 mul add lineto 0 t rlineto x y0 t add lineto closepath fill
-      navy ink newpath x y0 p 2 div add moveto x w add y0 p 2 div add w 0.72 mul add lineto 0 t rlineto
+      red ink  newpath x y0 moveto x w add y0 w 0.67 mul add lineto 0 t rlineto x y0 t add lineto closepath fill
+      navy ink newpath x y0 p 2 div add moveto x w add y0 p 2 div add w 0.67 mul add lineto 0 t rlineto
         x y0 p 2 div add t add lineto closepath fill } for
   grestore
   blk ink
   x 5 sub 0 w 10 add bh rectfill                                % base
   x 5 sub top w 10 add w 0.13 mul rectfill                      % collar
-  newpath x w 2 div add top w 0.13 mul add w 2 div 0 180 arc closepath fill   % dome
+  newpath x w 2 div add top w 0.13 mul add 1 sub w 2 div 0 180 arc closepath fill   % dome
   4 setlinewidth newpath x bh moveto 0 top bh sub rlineto x w add bh moveto 0 top bh sub rlineto stroke
   end } def
 gsave 0 618 translate
@@ -145,8 +151,8 @@ grestore
 blk ink M 606 R M sub 12 rectfill
 
 % ---- the invitation, in the space the boys leave ----------------------------
-red ink /CentI 74 setface
-(Walk-ins) R 1066 sayr   (welcome) R 992 sayr
+red ink /CentI 84 setface
+(Walk-ins) R 1062 sayr   (welcome) R 978 sayr
 
 % ---- name -------------------------------------------------------------------
 blk ink (Delgado & Sons) /Cent M 3 sub 506 R M sub 4 add fitsay pop
@@ -159,6 +165,6 @@ blk ink (Delgado & Sons) /Cent M 3 sub 506 R M sub 4 add fitsay pop
   /Text 41 setface sv M yy say /Cent 41 setface pr R yy sayr } def
 (Haircut) ($30) 366 row   (Beard Trim) ($18) 304 row
 (Hot Towel Shave) ($35) 242 row   (Kids Cut) ($20) 180 row
-blk ink M 154 R M sub 1.5 rectfill
+blk ink M 163 R M sub 1.5 rectfill
 /Cent 27 setface (88 Fulton St.) M 66 say   (\(555\) 013-7741) R 66 sayr
 showpage

@@ -1,0 +1,73 @@
+%!PS
+% problem.ps: four shops, one poster. Render from this directory:
+%   psanim render problem.ps -o ../media/problem.mp4
+<< /Size [1280 720] /Duration 27 /FPS 30 /Title (Four shops, one poster) >> animation
+/pkstage use /pkmotion use /pktype use
+<< /bg [0.965 0.970 0.970] /fg [0.09 0.09 0.11] /muted [0.42 0.43 0.46] /accent [0.89 0.07 0.42]
+   /title /Helvetica-Narrow-Bold /body /NewCenturySchlbk-Roman >> usetheme
+
+/slurp { (r) file dup dup bytesavailable string readstring pop exch closefile } def
+/jpg { % (data) pxw pxh x y w h     draw a JPEG held in a string
+  gsave 4 2 roll translate scale 2 dict begin /ph exch def /pw exch def /src exch def
+  /DeviceRGB setcolorspace
+  << /ImageType 1 /Width pw /Height ph /BitsPerComponent 8 /Decode [0 1 0 1 0 1]
+     /ImageMatrix [pw 0 0 ph neg 0 ph] /DataSource src 0 () /SubFileDecode filter /DCTDecode filter >> image
+  end grestore } def
+
+
+/load4 { % (suffix)  ->  [ data data data data ]
+  /sfx exch def [ [(taqueria) (pho) (coffee) (barber)] { /nm exch def
+    /buf nm length sfx length add 4 add string def
+    buf 0 (img/) putinterval buf 4 nm putinterval buf 4 nm length add sfx putinterval buf slurp } forall ] } def
+/slops (-slop.jpg) load4 def
+/news  (-poster.jpg) load4 def
+
+% each slop: pixel width, then its emblem, banner and icon row (x y w h, fractions from the top left)
+/shops [
+  [ 574 [.45 .005 .19 .08]    [.05 .205 .865 .20]  [.035 .905 .935 .07] ]
+  [ 471 [.375 .003 .225 .073] [.35 .27 .31 .058]   [.10 .917 .665 .058] ]
+  [ 574 [.515 .004 .175 .105] [.30 .19 .64 .18]    [.155 .91 .735 .062] ]
+  [ 574 [.435 .038 .13 .095]  [.105 .645 .79 .085] [.10 .765 .81 .16] ]
+] def
+/ideas [ (Four fillings, one taco) (18 hours, 18 rings) (The lantern is the menu) (Delgado, and sons) ] def
+
+/H 314 def  /Y 176 def                                 % the row of originals
+/bw { shops exch get 0 get 628 div H mul } def         % i -> width
+/bx { 52 exch 0 1 3 -1 roll 1 sub { bw add 26 add } for } def   % i -> left edge
+/one { /k exch def slops k get shops k get 0 get 628 k bx Y k bw H jpg } def
+/outlined { % which(1..3) u        draw the same part on all four, u of the way round
+  /u exch def /w exch def
+  0 1 3 { /k exch def /b shops k get w get def
+    newpath k bx b 0 get k bw mul add  Y H add b 1 get b 3 get add H mul sub  moveto
+      b 2 get k bw mul 0 rlineto 0 b 3 get H mul rlineto b 2 get k bw mul neg 0 rlineto closepath
+      0 u trimpath /accent ink 5 setlinewidth 1 setlinejoin stroke } for } def
+/head { /title 58 face /fg ink 640 606 moveto showcenter } def           % (text)
+/cap  { /body 34 face /fg ink 640 78 moveto showcenter } def
+
+/scene {
+  ground
+  0 18.2 {
+    [0 1 2 3] 0.35 { /i exch def pop 0.2 << /Motion /rise /Seconds 0.6 >> { i one } enters } cascade
+    % a veil, for the sentence about why
+    12.2 13 /cubic-inout tween 0.93 mul  17.2 17.9 /cubic-inout tween 0.07 mul add { /bg ink 0 Y 12 sub 1280 H 24 add rectfill } faded
+  } during
+  0.3 3.6 { << /Motion /fade /Seconds 0.4 >> /fade { (Four shops asked an AI for a poster.) head } staged } during
+  3.7 12.2 { /fade /fade { (They all got the same one.) head } staged } during
+  4.4 7.0  { /fade /fade { 1 0 0.8 /cubic-inout tween outlined (A little emblem over the name) cap } staged } during
+  7.0 9.6  { /fade /fade { 2 0 0.8 /cubic-inout tween outlined (A banner across the middle) cap } staged } during
+  9.6 12.2 { /fade /fade { 3 0 0.8 /cubic-inout tween outlined (A row of icons along the bottom) cap } staged } during
+  12.8 18.2 { /fade /fade {
+    /title 64 face /fg ink
+    640 374 moveto (A short prompt leaves every decision open.) showcenter
+    1.2 /fade { /accent ink 640 288 moveto (So the machine picks its favorites.) showcenter } enters
+  } staged } during
+  17.8 27 {                                             % starts as the sentence fades
+    0.1 /fade { (Same facts. Somebody decided.) /title 58 face /fg ink 640 640 moveto showcenter } enters
+    [0 1 2 3] 0.5 { /i exch def pop 0.3 << /Motion /rise /Seconds 0.6 >> {
+      /x 66 i 298 mul add def
+      0.80 setgray x 4 add 98 254 392 rectfill
+      news i get 509 786 x 102 254.3 393 jpg
+      0.5 /fade { /body 22 face /fg ink x 127 add 58 moveto ideas i get showcenter } enters
+    } enters } cascade
+  } during
+} def

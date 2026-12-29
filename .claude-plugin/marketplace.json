@@ -1,0 +1,16 @@
+{
+  "name": "deslopify",
+  "description": "Turn AI-slop posters into professional, print-ready ones.",
+  "owner": {
+    "name": "Jerome Banks",
+    "url": "https://github.com/jeromebanks"
+  },
+  "plugins": [
+    {
+      "name": "deslopify",
+      "source": "./plugin",
+      "description": "Turns an AI-slop poster, menu or sign into a professional, print-ready design for that particular business, written as a PSCat PostScript program, checked by scripts and reviewed blind by independent critics.",
+      "category": "design"
+    }
+  ]
+}

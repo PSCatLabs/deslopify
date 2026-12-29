@@ -22,7 +22,8 @@
    "text": "$2.50 street tacos all day",
    "set_as": [
     "$2.50",
-    "street tacos all day"
+    "street tacos",
+    "all day"
    ],
    "status": "ok"
   },

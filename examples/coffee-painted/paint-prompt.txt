@@ -1,0 +1,9 @@
+Pass the attached image to the image generation tool as the input image to edit, not only as a description. Make one image, then copy the finished PNG unchanged into the current directory as painting.png. Write no other files and do not post-process it.
+
+The attachment is a flat colour block-in of a poster background: an avenue of birch trees on a misty autumn morning. Repaint it as a hand-made gouache painting with visible brush marks and paper grain, in the manner of a mid-century travel poster.
+
+Keep every shape exactly where it is and at the same size: the five white birch trunks (the outer two are cut by the edges of the picture), the four pale gaps between them, the lower edge of the yellow canopy, the top edge of the dark green ground, and the one red-orange glass lantern with a candle in it, hanging in front of the middle trunk. Same framing and aspect ratio (2:3). No crop, zoom, pan or extension.
+
+Keep these areas quiet, because words will be printed on them: the whole upper part of the yellow canopy (flat brushed yellow, little contrast), the four pale blue-grey gaps between the trunks (plain soft mist, no far trunks, nothing added), and the dark green ground (flat and dark). Put leaf detail only along the canopy's lower edge, in the few falling leaves already drawn, and where fallen leaves lie at the foot of the trunks. Paint the bark marks as birch bark: thin, irregular, broken strokes.
+
+Clear, cool daylight. No golden haze, no glow except the candle flame behind the lantern's glass. No brown. No text, letters, numbers, logos, signs, people, cups, food, frame or border.

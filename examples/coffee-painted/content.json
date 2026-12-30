@@ -1,0 +1,90 @@
+{
+ "business": "Corner Lantern Coffee",
+ "kind": "coffee shop",
+ "trim": [
+  792,
+  1224
+ ],
+ "message": "Fall menu is here",
+ "facts": [
+  {
+   "id": "name",
+   "text": "Corner Lantern Coffee",
+   "status": "ok",
+   "set_as": [
+    "Corner Lantern",
+    "Coffee"
+   ]
+  },
+  {
+   "id": "head",
+   "text": "Fall menu is here!",
+   "status": "ok",
+   "set_as": [
+    "Fall menu",
+    "is here!"
+   ]
+  },
+  {
+   "id": "i1",
+   "text": "Maple Oat Latte $6",
+   "set_as": [
+    "Maple",
+    "Oat Latte",
+    "$6"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "i2",
+   "text": "Pumpkin Cold Brew $5.50",
+   "set_as": [
+    "Pumpkin",
+    "Cold Brew",
+    "$5.50"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "i3",
+   "text": "Apple Cider $4.50",
+   "set_as": [
+    "Apple",
+    "Cider",
+    "$4.50"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "i4",
+   "text": "Cardamom Bun $4",
+   "set_as": [
+    "Cardamom",
+    "Bun",
+    "$4"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "offer",
+   "text": "Buy 9 drinks, get the 10th free",
+   "status": "ok"
+  },
+  {
+   "id": "addr",
+   "text": "310 Birch Ave",
+   "status": "ok"
+  },
+  {
+   "id": "hours",
+   "text": "Open 7am to 4pm every day",
+   "status": "ok"
+  }
+ ],
+ "dropped": [
+  "photoreal drinks and bun",
+  "maple leaves, plaid blanket, candle",
+  "brush banner, cup icon, tick marks, pin and clock icons"
+ ],
+ "photo_credit": "Painted by OpenAI's image model through Codex, from layout.ps, on the third painting; a picture of trees, not of anything the shop sells"
+}

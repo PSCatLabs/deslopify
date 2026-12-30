@@ -1,0 +1,37 @@
+%!PS-Adobe-3.0
+%%Title: Corner Lantern Coffee, fall menu, on a painted ground
+%%DeslopTrim: 792 1224
+(lib/deslop/poster.ps) run
+% IDEA: the shop is on Birch Ave. An avenue of five birches leaves four gaps, and the
+% menu has four lines. PSCat drew the trees (layout.ps), an image model painted that
+% drawing, and PSCat sets the words in the gaps it drew. Everything exact is below.
+792 1224 poster
+/Demi /Palatino-Bold face  /Ital /Palatino-BoldItalic face  /Slim /Helvetica-Narrow-Bold face
+/deep { 0.05 0.20 0.20 } def  /cream { 0.99 0.96 0.88 } def
+/M 48 def
+
+% ---- the painting, 1024 x 1536 px enlarged twice so its edges are smooth, over
+% ---- x -18..810, y -9..1233, as in layout.ps ----
+gsave -18 -9 translate 828 1242 scale /DeviceRGB setcolorspace
+<< /ImageType 1 /Width 2048 /Height 3072 /BitsPerComponent 8 /Decode [0 1 0 1 0 1]
+   /ImageMatrix [2048 0 0 -3072 0 3072] /DataSource (painting.jpg) (r) file /DCTDecode filter >> image
+grestore
+
+% ---- on the canopy: whose it is, then the news ---------------------------------------
+deep ink
+/Demi 44 setface (Corner Lantern Coffee) M 1147 sayi
+(Fall menu) /Ital M 6 sub 992 PW M 2 mul sub 6 add fitsay pop
+/Ital 104 setface (is here!) PW M sub 884 sayr
+
+% ---- one item in each gap ----------------------------------------------------------
+/item { % (line1) (line2) (price) x
+  /ix exch def /pr exch def /l2 exch def /l1 exch def
+  /Slim 31 setface l1 ix 494 sayc l2 ix 459 sayc
+  /Demi 54 setface pr ix 390 sayc } def
+(Maple) (Oat Latte) ($6) 99 item       (Pumpkin) (Cold Brew) ($5.50) 297 item
+(Apple) (Cider) ($4.50) 495 item       (Cardamom) (Bun) ($4) 693 item
+
+% ---- on the ground ------------------------------------------------------------------
+cream ink (Buy 9 drinks, get the 10th free) /Demi M 142 PW M 2 mul sub fitsay pop
+/Slim 36 setface (310 Birch Ave) M 66 sayi (Open 7am to 4pm every day) PW M sub 66 sayr
+showpage

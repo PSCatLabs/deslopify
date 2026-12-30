@@ -35,6 +35,27 @@ What we learned, now in the skill:
   after that round caused it. The fix for one round can cause the next round's fault, so every
   change goes back to a new reviewer.
 
+## The painted coffee poster
+
+`coffee-painted/` was reviewed three times by two models, Codex and Claude, each time in a pile
+of four: the painted poster, the same poster on the unpainted layout, our drawn lantern poster,
+and the slop original. The painted poster changed between rounds; the lantern poster did not.
+
+| Round | Reviewers | Lantern, drawn | Birches, painted | Birches, flat | Slop original |
+|---|---|---|---|---|---|
+| 1 | Codex, Claude | 1st, ship | 2nd, revise | 3rd, revise | 4th, restart |
+| 2 | Codex, Claude | 1st, ship | 2nd, revise | 3rd, revise | 4th, restart |
+| 3 | Codex, Claude | 1st, ship | 2nd, revise | 3rd, revise | 4th, restart |
+
+All six agree. These are six reviews by two models of one shop's posters, not six people.
+Between rounds 1 and 2, Codex also reviewed the new flat layout alone beside the slop.
+
+**Still open after three rounds**, so by our own rule it is not finished: the item names are too
+small and too condensed (both), there is idle blue around them (both), and the lantern hangs on
+the trunk when it should hang in the open (Claude only; an earlier round had asked us to move it off the cider).
+
+The reviews are in `reviews/painted*.md`, each with its key. `rounds/` has the first two versions.
+
 ## The cold test
 
 An agent that had never seen the project was given the skill folder and the coffee slop, and

@@ -16,6 +16,7 @@ def run(poster, edit=None, spec=None):
                 assert src.count(a) >= 1, f"test is stale: {a!r} is not in {poster}"
                 src = src.replace(a, b, 1)
         (t / "poster.ps").write_text(src)
+        for j in (EX / poster).glob("*.jpg"): shutil.copy(j, t)
         c = json.loads((EX / poster / "content.json").read_text())
         if spec: spec(c)
         (t / "content.json").write_text(json.dumps(c))
@@ -45,7 +46,7 @@ CASES = [  # name, poster, edits, words the failure must contain
 def main():
     bad = 0
     with ThreadPoolExecutor(6) as ex:
-        good = {p: ex.submit(run, p) for p in ("taqueria", "pho", "coffee", "barber")}
+        good = {p: ex.submit(run, p) for p in ("taqueria", "pho", "coffee", "barber", "coffee-painted")}
         broke = [(n, w, ex.submit(run, p, e)) for n, p, e, w in CASES]
         for p, f in good.items():
             code, out = f.result(); ok = code == 0; bad += not ok

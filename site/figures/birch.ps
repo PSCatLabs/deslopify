@@ -1,0 +1,17 @@
+%!PS-Adobe-3.0
+% The draw-first method in three steps: layout, painting, words. Pictures from examples/coffee-painted,
+% cut to the trimmed sheet by build.sh. pscat --headless --page 1180x640 --dpi 144 --png img/birch.png birch.ps
+0.968 0.972 0.972 setrgbcolor 0 0 1180 640 rectfill
+/uni { findfont dup length 1 add dict copy dup /PSCatUnicode true put definefont pop } def
+/B /Helvetica-Narrow-Bold uni  /T /NewCenturySchlbk-Roman uni
+/pic { % (file) x
+  exch /pf exch def gsave 80 translate 352 544 scale /DeviceRGB setcolorspace
+  << /ImageType 1 /Width 704 /Height 1088 /BitsPerComponent 8 /Decode [0 1 0 1 0 1]
+     /ImageMatrix [704 0 0 -1088 0 1088] /DataSource pf (r) file /DCTDecode filter >> image grestore } def
+(img/birch-1.jpg) 20 pic  (img/birch-2.jpg) 414 pic  (img/birch-3.jpg) 808 pic
+/lab { 0.09 0.09 0.11 setrgbcolor 48 moveto /B findfont 25 scalefont setfont show } def
+/sub2 { 0.36 0.37 0.40 setrgbcolor 22 moveto /T findfont 17 scalefont setfont show } def
+(1. A program draws it) 20 lab       (Every shape has coordinates) 20 sub2
+(2. An image model paints it) 414 lab  (Told to move nothing and write nothing) 414 sub2
+(3. The program sets the words) 808 lab (At the coordinates from step 1) 808 sub2
+showpage

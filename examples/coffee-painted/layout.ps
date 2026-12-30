@@ -1,0 +1,52 @@
+%!PS-Adobe-3.0
+%%Title: Birch avenue, the layout an image model is asked to paint
+% Same coordinates as poster.ps: an 11 x 17 in sheet, 792 x 1224 pt, plus bleed.
+% The picture covers x -18..810, y -9..1233, which is 2:3.
+% pscat --headless --page 1024x1536 --png layout.png layout.ps
+1536 1242 div dup scale 18 9 translate
+/leaf { 0.97 0.77 0.16 } def  /deep { 0.88 0.60 0.08 } def /bark { 0.98 0.975 0.95 } def
+/ink { 0.13 0.17 0.19 } def /ground { 0.07 0.25 0.25 } def /fire { 0.93 0.32 0.13 } def
+/fogc [0.74 0.83 0.87] def
+/rr { rand 2147483647 div mul } def                            % n rr -> 0..n
+/leafat { % x y length angle: one birch leaf, pointed at one end
+  gsave 4 2 roll translate rotate dup scale newpath -0.5 0 moveto -0.35 0.42 0.1 0.38 0.55 0 curveto
+  0.1 -0.38 -0.35 -0.42 -0.5 0 curveto closepath fill grestore } def
+fogc aload pop setrgbcolor -20 -20 840 1270 rectfill
+/trunk { % x halfwidth lean seed
+  srand /ln exch def /hw exch def /tx exch def
+  bark setrgbcolor newpath tx hw 1.2 mul sub 200 moveto tx hw 1.2 mul add 200 lineto
+    tx ln add hw add 900 lineto tx ln add hw sub 900 lineto closepath fill
+  ink setrgbcolor /yy 288 def
+  { yy tx 396 eq { 590 } { 815 } ifelse gt { exit } if /tt yy 200 sub 700 div def /cx tx ln tt mul add def /w hw 1.2 0.2 tt mul sub mul def
+    /k 1 rr def /side 1 rr 0.5 lt { -1 } { 1 } ifelse def
+    k 0.62 lt { % a thin dash in from one edge
+      newpath cx side w mul add yy moveto side neg w 0.25 1.3 rr add mul mul 5 rr 2 sub rlineto 0 1.4 rlineto
+        cx side w mul add yy 2.5 1.5 rr add add lineto closepath fill }
+    { k 0.86 lt { newpath cx w 0.5 mul sub 3 rr add yy w 0.8 mul 1.8 rectfill }  % one across the middle
+      { gsave cx side w 0.35 mul mul add yy translate newpath w -0.55 mul -3 moveto 0 6 w 0.5 mul 4 w 0.6 mul -2 curveto
+        w 0.2 mul 2 w -0.2 mul 1 w -0.55 mul -3 curveto closepath fill grestore } ifelse } ifelse
+    /yy yy 1 rr 0.45 lt { 7 6 rr add } { 30 38 rr add } ifelse add def } loop } def
+-1 13 3 11 trunk  198 11 -3 22 trunk  396 13 2 33 trunk  594 11 3 44 trunk  793 13 -3 55 trunk
+5 srand leaf setrgbcolor                                        % leaves in the air
+[ [70 742 40] [142 690 -25] [250 716 15] [300 636 -50] [520 660 20] [655 730 -20] [728 652 35] ] { aload pop /a exch def 17 a leafat } forall
+gsave 396 8 translate                                           % one lantern, lit, in front of the middle trunk
+ink setrgbcolor 3.5 setlinewidth newpath 0 900 moveto 0 768 lineto stroke
+newpath 0 755 14 0 360 arc stroke
+fire setrgbcolor newpath -11 742 moveto 11 742 lineto 11 730 lineto -11 730 lineto closepath fill       % vent
+newpath -50 706 moveto 50 706 lineto 40 716 lineto 13 732 lineto -13 732 lineto -40 716 lineto closepath fill
+1 0.90 0.52 setrgbcolor newpath -40 706 moveto 40 706 lineto 32 612 lineto -32 612 lineto closepath fill % glass
+1 0.98 0.86 setrgbcolor newpath 0 684 moveto 17 662 15 636 0 634 curveto -15 636 -17 662 0 684 curveto closepath fill
+fire setrgbcolor newpath 0 668 moveto 8 655 7 641 0 639 curveto -7 641 -8 655 0 668 curveto closepath fill % flame
+-5 612 10 25 rectfill                                          % candle
+5 setlinewidth newpath -40 706 moveto -32 612 lineto 40 706 moveto 32 612 lineto stroke                % frame
+3.5 setlinewidth newpath -20 706 moveto -16.5 612 lineto 20 706 moveto 16.5 612 lineto stroke
+-44 600 88 13 rectfill grestore
+ground setrgbcolor newpath -20 -20 moveto 812 -20 lineto 812 250 lineto                 % the ground
+  600 270 420 240 220 260 curveto 130 270 60 256 -20 248 curveto closepath fill
+leaf setrgbcolor [ [-8 70 7] [128 112 11] [330 60 5] [455 120 12] [700 96 9] ] {              % in drifts, not a trim
+  aload pop /n exch def /wd exch def /x0 exch def
+  n { x0 wd rr add 244 22 rr add 13 6 rr add 360 rr leafat } repeat } forall
+leaf setrgbcolor -20 832 840 420 rectfill                       % the canopy
+/x -10 def { x 820 gt { exit } if newpath x 842 20 rr sub 22 18 rr add 0 360 arc fill /x x 34 add def } loop
+/x -8 def { x 815 gt { exit } if deep setrgbcolor x 818 34 rr add 15 9 rr add 360 rr leafat /x x 20 22 rr add add def } loop
+showpage

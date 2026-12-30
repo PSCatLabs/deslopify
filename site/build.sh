@@ -29,6 +29,9 @@ PY
 python3 ../essays/build.py
 cd figures
 python3 measure.py
+python3 birch_pics.py
+"$PSCAT" --headless --page 1180x640 --dpi 144 --png img/birch.png birch.ps
+python3 -c 'from PIL import Image; Image.open("img/birch.png").convert("RGB").save("../media/birch.jpg", quality=88, optimize=True)'
 "$PSCAT" --headless --page 1180x700 --dpi 144 --png ../media/hues.png hues.ps
 "$PSCAT" --headless --page 1180x440 --dpi 144 --png ../media/agree.png agree.ps
 "$PSCAT" --headless --page 1180x470 --dpi 144 --png ../media/enlarge.png enlarge.ps

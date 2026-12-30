@@ -50,7 +50,7 @@ The PDF is RGB with 1/8 inch bleed and no crop marks: the print shop converts an
 | Path | What |
 |---|---|
 | `plugin/skills/deslopify/` | The skill, its PostScript library and scripts |
-| `examples/` | Four invented businesses: the slop, the facts, the program, the poster, and each review round. `coffee-cold/` is a second answer to the coffee brief, by an agent that had only the skill |
+| `examples/` | Four invented businesses: the slop, the facts, the program, the poster, and each review round. `coffee-cold/` is a second answer to the coffee brief, by an agent that had only the skill. `coffee-painted/` is a third, drawn by PSCat, painted by an image model and lettered by PSCat |
 | `tests/test_gates.py` | Breaks the posters fifteen ways and checks that the gates notice |
 | `site/` | The documentation, and the PostScript source of its films and diagram (`site/build.sh`) |
 
@@ -60,8 +60,9 @@ image generator from a one-paragraph request each.
 ## Essays
 
 [What AI slop is](https://pscatlabs.github.io/deslopify/essays/what-is-slop.html),
-[why it happens](https://pscatlabs.github.io/deslopify/essays/why-it-happens.html) and
-[why this approach should work](https://pscatlabs.github.io/deslopify/essays/why-this-works.html), with references.
+[why it happens](https://pscatlabs.github.io/deslopify/essays/why-it-happens.html),
+[why this approach should work](https://pscatlabs.github.io/deslopify/essays/why-this-works.html) and
+[let it paint, not letter](https://pscatlabs.github.io/deslopify/essays/let-it-paint.html), with references.
 
 ## What's next
 

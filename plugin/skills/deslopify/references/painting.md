@@ -9,19 +9,26 @@ and it never writes a word. Food comes from the owner's camera or from flat draw
 
 ## Draw, paint, set
 
-1. **Have the idea first**, by the usual test. A painting is not an idea.
+1. **Have the idea first**, by the usual test. A painting is not an idea. In six
+   blind reviews paint always beat the same drawing without it, and always lost to a better idea.
 2. **Draw it flat** in `layout.ps`, at 1024 x 1536 px, in the poster's own coordinates. Leave calm
    areas for type. The model keeps your shapes, crude ones included, so draw them as you want them.
-3. **Ask for a repaint, not a picture.** Name each shape that must stay put. Say which areas stay
+3. **Set the words and send the flat version to a critic first** (`critic.md`), with the layout standing
+   in for the painting. The model copies your faults faithfully. Our first layout had thorny bark and a
+   lantern that read as a birdhouse, and the poster took three paintings. One critic of the flat
+   version missed the birdhouse, so use two.
+4. **Ask for a repaint, not a picture.** Name each shape that must stay put. Say which areas stay
    quiet. Name the medium. Rule out the defaults: no golden haze, no brown, no glow, no text, no
    people, no food, no frame.
-4. **Paint once**, then keep the file:
+5. **Paint once**, then keep the file:
    `python3 DS/scripts/paint.py codex prompt.txt layout.png painting.jpg`
-5. **Look.** Did anything move? Has it added something? If a trunk moved, move the words. Repaint
+6. **Look.** Did anything move? Has it added something? If a trunk moved, move the words. Repaint
    only for a fault you can name, and say in the notes how many times you did.
-6. **Set the words** in `poster.ps` over the JPEG, using the layout's coordinates. The picture must
+7. **Set the words** in `poster.ps` over the JPEG, using the layout's coordinates. The picture must
    run past the trim on every side. The contrast check measures the painted pixels.
-7. Put who painted it in `photo_credit` in `content.json`, and tell the owner.
+   1024 px across 11 in is about 89 to the inch: enlarge it twice (Lanczos) so edges are smooth, and
+   tell the printer. `poster-standalone.ps` still needs `painting.jpg` beside it.
+8. Put who painted it in `photo_credit` in `content.json`, and tell the owner.
 
 ## Which model
 

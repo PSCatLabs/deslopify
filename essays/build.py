@@ -6,7 +6,7 @@ D=str(H.parent/"site/essays")+"/"
 P=[("what-is-slop","What AI slop is","A definition you can use on a shop window, what the research says about AI pictures of food, and why it isn’t the owner’s fault.","what-is-slop.html","hues.png"),
 ("why-it-happens","Why it happens","Why image models give every shop the same poster, step by step, and why sensible people print it.","why-it-happens.html","narrow-poster.jpg"),
 ("why-this-works","Why this approach should work","The argument for our method, what we have shown, what we haven’t, and what would change our minds.","why-this-works.html","enlarge.png"),
-("let-it-paint","Let it paint, not letter","How to use an image model without making slop: what it is good at, which ones, one firm rule, and finding fonts and libraries by meaning.","let-it-paint.html","hues.png")]
+("let-it-paint","Let it paint, not letter","How to use an image model without making slop: what it is good at, which ones, one firm rule, and finding fonts and libraries by meaning.","let-it-paint.html","birch.jpg")]
 import os,sys
 if "--three" in sys.argv: P=P[:3]
 for n,(slug,title,desc,src,img) in enumerate(P):

@@ -15,25 +15,40 @@
 <p>So let the model paint, and let the program do everything that has to be right. There are two ways round, and both are described in the same guide.</p>
 <p><b>Paint first.</b> Ask for a background with no words in it and calm places left empty. Keep that file. Then set the type on top. This is easy, and it suits a mood: a sky, a sheet of watercolour paper.</p>
 <p><b>Draw first.</b> PSCat draws the composition in flat colour. The model is asked to repaint that drawing without moving anything. Then PSCat puts the words back, using the same coordinates it drew with. This takes more care, and it’s the one we prefer, because the idea stays with whoever made the drawing. When PSCat’s authors measured it on a mountain poster, the painted ridge followed the drawn one to within about a pixel on average. Small things strayed further.[[hybrid]]</p>
-%%BIRCH%%
+<figure class="wide-fig"><img src="../media/birch.jpg" width="2360" height="1280" loading="lazy" alt="Three pictures side by side. First, a flat drawing of five birch trunks under a yellow canopy, with a red lantern. Second, the same scene in paint, every shape in the same place. Third, the finished coffee poster, with a menu item and its price in each of the four gaps between the trunks.">
+<figcaption>Another answer to our coffee brief. <a href="https://github.com/PSCatLabs/deslopify/tree/main/examples/coffee-painted">The drawing, the prompt, the painting and the poster</a> are in the repository. The shop is invented.</figcaption></figure>
+
+<h2>We tried it, and here is how it went</h2>
+<p>Corner Lantern Coffee is on Birch Avenue and has four things on its fall menu. Five birches leave four gaps. We drew that, had it painted, and set the menu in the gaps. In about 1,800 places we compared the edge of a trunk before and after painting. The average shift was under one pixel, and the largest was five.</p>
+<p>Then we did what we ask of every poster, and gave it to reviewers who didn’t know which was which. They saw the painted poster, the same poster without the paint, the AI original, and the lantern poster we had already drawn for this shop with no painting in it. There were three rounds, with the birches corrected between them, and two fresh AI reviewers in each, one from Anthropic and one from OpenAI. <b>All six put them in the same order.</b></p>
+<ol>
+  <li>The lantern poster, with no paint</li>
+  <li>The birches, painted</li>
+  <li>The birches, not painted</li>
+  <li>The AI original</li>
+</ol>
+<p>So the paint helped, every time. It made a good drawing warmer. And it never once beat a better idea. On the lantern poster, the lantern <i>is</i> the menu. No brush can add that afterwards.</p>
+<p>The reviewers would print the lantern poster today. After three rounds they would still send the birches back: the names of the drinks are too small, because “Cardamom” has to fit between two trees. We’ve left it there, as an honest second.</p>
+<p>We also learned to have the drawing reviewed <i>before</i> it’s painted. The faults were nearly all in our drawing, and the model copied them with great care. One of them was the lantern. We had drawn a red box with a round yellow light. In a wood. A reviewer said it was a birdhouse, and of course it was. It took three paintings to get here. Asking first isn’t a cure, though. We did ask before the second one, and that reviewer walked straight past the birdhouse.</p>
+<p>One limit for the printer: the painting is only about 89 pixels to the inch at 11 by 17. Soft paint forgives that, and the words are outlines, so they stay sharp. But look at a proof.</p>
 
 <h2>What it may paint</h2>
 <p>A better painter is also a better forger, so we have one firm rule.</p>
 <p class="say">It may paint the place, the weather or the mood. It may never paint the thing you sell.</p>
 <p>Birch trees on Birch Avenue make no promise to the customer. A painted latte does, and nobody in that shop poured it. If the poster needs the food, it needs the owner’s photograph of the food, or a drawing that nobody could mistake for one.</p>
-<p>The other rules follow from the earlier essays. Say what the painting is for before asking for it. Rule out the defaults by name: no golden haze, no brown, no glow. Never let it write a word. Paint once and then stop, because trying again until something looks nice is how the machine gets its decisions back. And tell the owner that a machine painted it.</p>
+<p>The other rules follow from the earlier essays. Say what the painting is for before asking for it. Rule out the defaults by name: no golden haze, no brown, no glow. Never let it write a word. Paint again only for a fault you can name, because trying again until something looks nice is how the machine gets its decisions back. And tell the owner that a machine painted it.</p>
 
 <h2>Which model?</h2>
 <p>Our script takes any of four. They come from two places: the Codex tool that made our slop examples, and an earlier project of ours that had already worked out how to call the others.</p>
 <div class="scroll"><table>
 <thead><tr><th scope="col">Model</th><th scope="col">Where it runs</th><th scope="col">Cost of one painting</th><th scope="col">Worth knowing</th></tr></thead>
 <tbody>
-<tr><td>OpenAI’s image model, through Codex</td><td>Their computers</td><td>Part of a ChatGPT plan, with limits</td><td>The only one we have used for this so far</td></tr>
+<tr><td>OpenAI’s image model, through Codex</td><td>Their computers</td><td>Part of a ChatGPT plan, with limits</td><td>The one that painted the birches, in about a minute</td></tr>
 <tr><td>FLUX.1 schnell, through mflux</td><td>Your own Mac</td><td>Nothing, after a download of about 10 GB</td><td>Nothing leaves the shop. The licence, Apache 2.0, allows commercial work</td></tr>
 <tr><td>FLUX.2 pro, at fal.ai</td><td>Their computers</td><td>About 8 cents with a layout, 5 without</td><td>Takes our drawing as the picture to edit</td></tr>
 <tr><td>Gemini 3.1 Flash Image</td><td>Google’s computers</td><td>About 7 cents</td><td>Takes our drawing as well</td></tr>
 </tbody></table></div>
-<p>Prices are list prices from December 2026. The script prints the cost and stops, unless you have told it to spend. We have tested that it stops. We haven’t yet compared the paintings.</p>
+<p>Prices are list prices from December 2026. The script prints the cost and stops, unless you have told it to spend. We have tested that it stops. Only the first has made a painting for us, so we can’t compare them yet.</p>
 <p>Would a different model have saved us from slop in the first place? We don’t know yet. <a href="why-it-happens.html">The research</a> suggests that most of them have narrow habits when the request is thin, though each may have its own. The fair test is to send the same four requests to all of them and put the results side by side. It’s <a href="https://github.com/PSCatLabs/deslopify/issues/16">on the list</a>.</p>
 
 <h2>Finding the right tool by meaning</h2>
